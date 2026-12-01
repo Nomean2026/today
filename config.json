@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "ui": {
+    "tocDepth": 2,
+    "showTodos": true,
+    "selectionAI": false,
+    "selectionMenuCount": 4,
+    "builtinActions": {
+      "speak": true,
+      "search": true
+    },
+    "leftOpen": false,
+    "rightOpen": true,
+    "leftWidth": 320,
+    "rightWidth": 558,
+    "theme": "light",
+    "accent": "#4f9d6f",
+    "notesMode": "wysiwyg",
+    "mobileAiMode": "split",
+    "mobileAiHeight": 0,
+    "defaultPageMode": "pattern",
+    "defaultPagePattern": "{today}\\.html$",
+    "defaultPageFile": "",
+    "customCss": ""
+  },
+  "ai": {
+    "defaultModel": "deepseek::deepseek-flash",
+    "systemPrompt": "你是我的学习助手。回答保持中文、结构清晰，必要时用 Markdown 分点说明。",
+    "stream": true,
+    "temperature": 0.6,
+    "maxTokens": 2048,
+    "providers": [
+      {
+        "id": "deepseek",
+        "name": "DeepSeek（OpenAI 兼容）",
+        "type": "openai-completions",
+        "baseUrl": "https://api.deepseek.com/v1",
+        "apiKey": "",
+        "models": [
+          "deepseek-flash",
+          "deepseek-v4-pro"
+        ]
+      }
+    ]
+  },
+  "source": {
+    "github": {
+      "owner": "",
+      "repo": "",
+      "branch": "main",
+      "path": "pages",
+      "token": ""
+    }
+  },
+  "search": {
+    "engine": "bing",
+    "openIn": "panel",
+    "engines": [
+      { "id": "bing", "name": "必应", "url": "https://www.bing.com/search?q={q}" },
+      { "id": "google", "name": "Google", "url": "https://www.google.com/search?q={q}" },
+      { "id": "baidu", "name": "百度", "url": "https://www.baidu.com/s?wd={q}" },
+      { "id": "sogou", "name": "搜狗", "url": "https://www.sogou.com/web?query={q}" },
+      { "id": "zhihu", "name": "知乎", "url": "https://www.zhihu.com/search?type=content&q={q}" },
+      { "id": "ddg", "name": "DuckDuckGo", "url": "https://duckduckgo.com/?q={q}" }
+    ]
+  },
+  "prompts": [
+    {
+      "id": "p-translate",
+      "name": "翻译",
+      "enabled": true,
+      "prompt": "把下面的内容翻译成中文，保留专有名词，只输出译文：\n"
+    },
+    {
+      "id": "p-explain",
+      "name": "解释",
+      "enabled": true,
+      "prompt": "用通俗的语言解释下面的内容，先给一句话结论，再分点展开：\n"
+    },
+    {
+      "id": "p-summary",
+      "name": "总结",
+      "enabled": true,
+      "prompt": "把下面的内容总结成 5 条以内的要点：\n"
+    },
+    {
+      "id": "p-outline",
+      "name": "列大纲",
+      "enabled": true,
+      "prompt": "根据下面的内容列一份结构化大纲，标注层级：\n"
+    },
+    {
+      "id": "p-quiz",
+      "name": "出题自测",
+      "enabled": true,
+      "prompt": "根据下面的内容出 5 道由浅入深的题目，并给出答案：\n"
+    }
+  ],
+  "selectionMenu": [
+    {
+      "id": "s-translate",
+      "label": "翻译",
+      "enabled": true,
+      "prompt": "把选中的内容翻译成中文，只输出译文。"
+    },
+    {
+      "id": "s-explain",
+      "label": "解释",
+      "enabled": true,
+      "prompt": "解释选中的内容，先说结论，再给 2-3 条要点。"
+    },
+    {
+      "id": "s-grammar",
+      "label": "语法",
+      "enabled": true,
+      "prompt": "分析选中的句子结构并逐词解释。"
+    },
+    {
+      "id": "s-ask",
+      "label": "追问",
+      "enabled": true,
+      "prompt": "围绕选中的内容提出 3 个由浅入深的问题，并给出答案。"
+    }
+  ],
+  "tts": {
+    "mode": "browser",
+    "browserVoice": "",
+    "rate": 1,
+    "openai": {
+      "providerId": "openai",
+      "model": "gpt-4o-mini-tts",
+      "voice": "alloy"
+    },
+    "customScript": "// 自定义语音：返回音频 URL 或 Blob 就会自动播放\n// const r = await fetch('https://your-tts/api', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});\n// return await r.blob();\nreturn null;"
+  },
+  "pomodoro": {
+    "focus": 25,
+    "break": 5,
+    "longBreak": 15,
+    "longEvery": 4,
+    "autoStart": false,
+    "sound": true,
+    "visible": true,
+    "pos": {
+      "left": 1234,
+      "bottom": 8
+    }
+  },
+  "center": {
+    "homeUrl": ""
+  }
+}

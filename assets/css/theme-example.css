@@ -1,0 +1,93 @@
+/* =============================================================
+   theme-example.css —— 主题变量示例文件
+   -------------------------------------------------------------
+   改这个文件里的数值，刷新页面就是一套新主题。
+   加载顺序：app.css → theme-example.css → custom.css
+   所以这里能覆盖 app.css 的默认值，custom.css 又能覆盖这里。
+
+   重载技巧：改完按 Ctrl+F5。
+   ============================================================= */
+
+:root {
+  /* ---- 基础色 ---- */
+  --bg: #f3f5f7;
+  --panel: #ffffff;
+  --panel-soft: #f9fafc;
+  --text: #1e2430;
+  --muted: #6b7385;
+  --border: #e4e7ee;
+  --border-strong: #d2d8e4;
+
+  /* ---- 主题色（改这三行换整套配色） ---- */
+  --accent: #2f6f73;
+  --accent-soft: #e7f2f1;
+  --accent-text: #24585c;
+
+  /* ---- 状态色 ---- */
+  --danger: #c0453f;
+  --warn: #b5782a;
+
+  /* ---- 形状与尺寸 ---- */
+  --radius: 10px;
+  --radius-sm: 7px;
+  --left-width: 320px;
+  --right-width: 400px;
+
+  /* ---- 字体（只想换字体就改这两行） ---- */
+  --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "SF Mono", monospace;
+
+  /* ---- 番茄钟 ---- */
+  --pomo-focus: #2f6f73;
+  --pomo-break: #4b7f52;
+  --pomo-longbreak: #3f6690;
+}
+
+/* ---- 深色模式（设置里选「深色」时生效） ---- */
+body[data-theme="dark"] {
+  --bg: #14171c;
+  --panel: #1b1f26;
+  --panel-soft: #20252d;
+  --text: #e6e9ef;
+  --muted: #98a1b2;
+  --border: #2b313b;
+  --border-strong: #3a4250;
+  --accent: #62b3ab;
+  --accent-soft: #223632;
+  --accent-text: #8fd0c8;
+  --danger: #e2766e;
+}
+
+/* =============================================================
+   现成配色：把某一组的注释去掉即可，记得同时改深色那一段
+   =============================================================
+
+   1) 墨蓝（冷静、适合长时间阅读）
+   :root { --accent: #2b5f9e; --accent-soft: #e6eef8; --accent-text: #1f4a7d; }
+   body[data-theme="dark"] { --accent: #6ea8e8; --accent-soft: #1d2b3c; --accent-text: #a8cdf5; }
+
+   2) 赭石（偏暖，下午看舒服）
+   :root { --accent: #a35a2a; --accent-soft: #f7ece3; --accent-text: #7d431d; }
+   body[data-theme="dark"] { --accent: #d9975f; --accent-soft: #33261c; --accent-text: #e8b98c; }
+
+   3) 石板灰（最克制）
+   :root { --accent: #4a5568; --accent-soft: #eef1f5; --accent-text: #333e50; }
+   body[data-theme="dark"] { --accent: #9aa8bd; --accent-soft: #232a34; --accent-text: #c3cedd; }
+   ============================================================= */
+
+/* =============================================================
+   进阶：直接改组件，想少写字就用下面的例子
+   =============================================================
+
+   笔记正文字号大一点：
+   .notes-body, .md-body { font-size: 15px; line-height: 1.85; }
+
+   顶栏更紧凑：
+   .topbar { padding: 0 12px; }
+
+   列表圆角更大：
+   .listing-card, .drag-item { border-radius: 14px; }
+
+   隐藏滚动条的滚动区（不影响滚动）：
+   .side-left ::-webkit-scrollbar { width: 0; }
+   ============================================================= */

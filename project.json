@@ -1,0 +1,168 @@
+{
+  "mode": "repo",
+  "repo": "https://github.com/Nomean2026/today",
+  "tree": [
+    {
+      "path": "assets",
+      "type": "dir"
+    },
+    {
+      "path": "pages",
+      "type": "dir"
+    },
+    {
+      "path": ".gitignore",
+      "type": "file"
+    },
+    {
+      "path": "config.json",
+      "type": "file"
+    },
+    {
+      "path": "index.html",
+      "type": "file"
+    },
+    {
+      "path": "manifest.json",
+      "type": "file"
+    },
+    {
+      "path": "README.md",
+      "type": "file"
+    },
+    {
+      "path": "server.py",
+      "type": "file"
+    },
+    {
+      "path": "start.bat",
+      "type": "file"
+    },
+    {
+      "path": "Todo.md",
+      "type": "file"
+    },
+    {
+      "path": "assets/css",
+      "type": "dir"
+    },
+    {
+      "path": "assets/icons",
+      "type": "dir"
+    },
+    {
+      "path": "assets/js",
+      "type": "dir"
+    },
+    {
+      "path": "assets/css/app.css",
+      "type": "file"
+    },
+    {
+      "path": "assets/css/custom.css",
+      "type": "file"
+    },
+    {
+      "path": "assets/css/theme-example.css",
+      "type": "file"
+    },
+    {
+      "path": "assets/icons/apple-touch-icon.png",
+      "type": "file"
+    },
+    {
+      "path": "assets/icons/favicon-32.png",
+      "type": "file"
+    },
+    {
+      "path": "assets/icons/icon-192.png",
+      "type": "file"
+    },
+    {
+      "path": "assets/icons/icon-512.png",
+      "type": "file"
+    },
+    {
+      "path": "assets/icons/icon-maskable-512.png",
+      "type": "file"
+    },
+    {
+      "path": "assets/js/ai.js",
+      "type": "file"
+    },
+    {
+      "path": "assets/js/center.js",
+      "type": "file"
+    },
+    {
+      "path": "assets/js/config.js",
+      "type": "file"
+    },
+    {
+      "path": "assets/js/daily.js",
+      "type": "file"
+    },
+    {
+      "path": "assets/js/main.js",
+      "type": "file"
+    },
+    {
+      "path": "assets/js/md.js",
+      "type": "file"
+    },
+    {
+      "path": "assets/js/outline.js",
+      "type": "file"
+    },
+    {
+      "path": "assets/js/pomodoro.js",
+      "type": "file"
+    },
+    {
+      "path": "assets/js/settings.js",
+      "type": "file"
+    },
+    {
+      "path": "assets/js/store.js",
+      "type": "file"
+    },
+    {
+      "path": "assets/js/util.js",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-11-17",
+      "type": "dir"
+    },
+    {
+      "path": "pages/2026-11-18",
+      "type": "dir"
+    },
+    {
+      "path": "pages/2026-12-01",
+      "type": "dir"
+    },
+    {
+      "path": "pages/2026-11-18.html",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01.html",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01.md",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-11-18/2026-11-18-snaps.md",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01/2026-12-01-你好哦.md",
+      "type": "file"
+    }
+  ],
+  "gh_user": "Nomean2026",
+  "generated_at": "2026-12-01T18:07:39+08:00"
+}

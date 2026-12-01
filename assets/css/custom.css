@@ -1,0 +1,163 @@
+/* =============================================================
+   custom.css —— 个人样式覆盖（优先级最高，改这里不动 app.css）
+   -------------------------------------------------------------
+   当前生效：① 薄荷淡绿主题 ② 左栏简洁模式（隐藏说明性文字）
+   想回到默认外观：把下面「一」「二」两段整段注释掉即可。
+   ============================================================= */
+
+/* =============================================================
+   一、薄荷淡绿主题
+   ============================================================= */
+:root {
+  --bg: #f2f7f3;
+  --panel: #ffffff;
+  --panel-soft: #f5faf6;
+  --text: #1f2a24;
+  --muted: #6d7f74;
+  --border: #e2ece5;
+  --border-strong: #cfdfd4;
+
+  /* !important 是为了压过 JS 按 config.json 写的内联主题色。
+     以后想在「设置 → 显示」里自由改主题色，把这条后面的 !important 去掉。 */
+  --accent: #4f9d6f !important;
+  --accent-soft: #e8f5ec;
+  --accent-text: #2f7a4f;
+  --danger: #c0574a;
+  --warn: #b08234;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(31, 42, 36, .05);
+  --shadow-md: 0 6px 18px rgba(31, 42, 36, .08);
+  --shadow-lg: 0 18px 48px rgba(31, 42, 36, .14);
+
+  --pomo-bg: #ffffff;
+  --pomo-text: #1f2a24;
+  --pomo-focus: #4f9d6f;
+  --pomo-break: #6aa9c9;
+  --pomo-longbreak: #7d8fd0;
+  --pomo-ring-bg: #e6f0ea;
+}
+
+body[data-theme="dark"] {
+  --bg: #121815;
+  --panel: #18201c;
+  --panel-soft: #1d2721;
+  --text: #e4ece7;
+  --muted: #93a49b;
+  --border: #28352e;
+  --border-strong: #364940;
+  --accent: #7cc79a !important;
+  --accent-soft: #1f3329;
+  --accent-text: #a6dcbb;
+  --danger: #e08a7e;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, .45);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, .55);
+  --pomo-ring-bg: #28352e;
+}
+
+/* 顶部一条极淡的绿色晕染，让背景不那么"死白" */
+.app {
+  background-image: radial-gradient(1200px 320px at 18% -60px, rgba(79, 157, 111, .10), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+/* =============================================================
+   二、左栏简洁模式
+   只靠选择器隐藏说明性文字，不动 HTML、不动 JS
+   ============================================================= */
+
+/* 数量角标、空状态提示、分组副标题（Todo.md / 日期.md） */
+.side-left .pane-badge,
+.side-left .pane-empty,
+.side-left .todo-group-sub,
+.side-left .todo-empty,
+.side-left .note-empty,
+.side-left .note-placeholder,
+.side-left .toc-empty {
+  display: none !important;
+}
+
+/* 「层级」「待办」这类标签文字，只留控件本身 */
+.side-left .mini-field > span,
+.side-left .switch-line > span {
+  display: none !important;
+}
+
+/* 输入框提示语：不聚焦时隐藏，点进去才显示 */
+.side-left input:not(:focus)::placeholder,
+.side-left textarea:not(:focus)::placeholder {
+  color: transparent;
+}
+
+/* 右上角日期小胶囊：留着但不抢眼 */
+.side-left .date-chip {
+  opacity: .55;
+  font-size: 11px;
+}
+
+/* 分组标题（常驻 / 今日）弱化成一条细线感 */
+.side-left .todo-group-name {
+  font-size: 10.5px;
+  letter-spacing: .18em;
+  color: var(--muted);
+  opacity: .75;
+}
+
+/* 拖动条的抓手也淡一点，不仔细看不出来 */
+.side-left .splitter .grip { opacity: .25; }
+.side-left .splitter:hover .grip { opacity: .8; }
+
+/* 「清理」这类两字按钮别被压成竖排 */
+.side-left .pane-tools .icon-btn { white-space: nowrap; padding: 0 7px; }
+.side-left .pane-head { gap: 6px; }
+
+/* 右栏输入框提示语同样只在聚焦时出现 */
+#chatInput:not(:focus)::placeholder { color: transparent; }
+
+/* =============================================================
+   以下是变量清单与示例，留着备查
+   ------------------------------------------------------------
+   --bg            页面背景
+   --panel         面板底色
+   --panel-soft    次级底色（输入框、卡片、代码块）
+   --text          正文颜色
+   --muted         次要文字
+   --border        分隔线
+   --accent        主题色
+   --accent-soft   主题色浅底
+   --radius        圆角
+   --pomo-*        番茄钟（--pomo-size 默认 168px，可拖动缩放）
+
+   结构选择器：
+   .side-left / .side-right   左右侧栏
+   .pane-toc / .pane-todo / .pane-notes
+   .toc-item / .todo-item / .note-block
+   .sel-menu / .sel-pop       划词浮层
+   .md-math / .m-frac         公式
+   .tk-kw / .tk-str / .tk-com 代码高亮
+   .pomodoro                  计时器
+   ============================================================= */
+
+/* ===== 示例：暖色纸质风格 =====
+:root {
+  --bg: #f6f3ec;
+  --panel: #fffdf8;
+  --panel-soft: #faf5ea;
+  --text: #2c2723;
+  --muted: #7a6f63;
+  --border: #e7dfd1;
+  --accent: #9a5b32;
+  --accent-soft: #f6e7d8;
+  --radius: 6px;
+}
+*/
+
+/* ===== 示例：目录里的 H1 更醒目 =====
+.toc-item.level-1 .toc-label { font-size: 13.5px; letter-spacing: .3px; }
+*/
+
+/* ===== 示例：对话气泡更紧凑 =====
+.msg-body { padding: 7px 10px; font-size: 12.8px; }
+*/

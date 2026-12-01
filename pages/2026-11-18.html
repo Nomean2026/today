@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Frame Without a Body — Daily Zhihu English 2026-11-18</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111316'/%3E%3Crect x='6' y='9' width='20' height='14' fill='none' stroke='%23e3a64a' stroke-width='2'/%3E%3Cpath d='M13 13l8 3-8 3z' fill='%23e3a64a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+:root{
+  --film:#101215;
+  --film-2:#15181c;
+  --panel:#1b1f24;
+  --panel-2:#20242a;
+  --ink:#eae7e1;
+  --ink-soft:#b5b0a6;
+  --ink-faint:#878279;
+  --line:#333a42;
+  --line-soft:rgba(51,58,66,.7);
+  --amber:#e3a64a;
+  --amber-soft:rgba(227,166,74,.12);
+  --n:#8ab4d8;
+  --v:#e08a72;
+  --adj:#e3a64a;
+  --adv:#b99bd9;
+  --phr:#7fbfa6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Newsreader",Georgia,"Songti SC","Noto Serif SC",serif;
+  font-size:17px;line-height:1.72;
+  color:var(--ink);
+  background-color:var(--film);
+  background-image:
+    radial-gradient(900px 420px at 22% -10%,rgba(227,166,74,.10),transparent 70%),
+    radial-gradient(700px 500px at 92% 8%,rgba(138,180,216,.06),transparent 70%);
+  background-repeat:no-repeat;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque","Noto Serif SC",sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.pos-tag,.tag,.kicker,.meta,.ltag{letter-spacing:.04em}
+
+/* ---------- film strip ornament ---------- */
+.strip{height:14px;background:
+  repeating-linear-gradient(90deg,transparent 0 14px,var(--line) 14px 15px),
+  repeating-linear-gradient(90deg,#2a3037 0 7px,transparent 7px 21px);
+  background-size:100% 5px,100% 100%;
+  background-position:0 4px,0 0;
+  opacity:.75}
+
+/* ---------- hero ---------- */
+.hero{padding:0 0 34px;border-bottom:1px solid var(--line)}
+.hero .strip{margin-bottom:30px}
+.topline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+.kicker{font-family:"Bricolage Grotesque",sans-serif;font-size:13px;color:var(--ink-faint);text-transform:none}
+.kicker b{font-weight:600;color:var(--amber)}
+.meta{font-family:"Bricolage Grotesque",sans-serif;font-size:12.5px;color:var(--ink-faint)}
+.hero-main{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:34px;align-items:start}
+h1{font-size:clamp(2.2rem,5.2vw,3.9rem);line-height:.98;font-weight:700;letter-spacing:-.035em}
+h1 span{display:block}
+h1 em{font-style:normal;color:var(--amber)}
+.dek{margin-top:20px;max-width:44ch;font-size:16.5px;color:var(--ink-soft);line-height:1.66}
+.zh-line{margin-top:22px;font-family:"Noto Serif SC",serif;font-size:14.5px;color:var(--ink-faint);border-left:2px solid var(--amber);padding-left:10px}
+
+/* ---------- budget card ---------- */
+.callcard{border:1px solid var(--line);background:var(--panel);padding:0}
+.callcard .head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-family:"Bricolage Grotesque",sans-serif;font-size:11.5px;letter-spacing:.1em;color:var(--ink-faint)}
+.callcard .head i{font-style:normal;color:var(--amber)}
+.callcard dl{margin:0;padding:14px 16px 16px;display:grid;gap:12px}
+.callcard dt{font-family:"Bricolage Grotesque",sans-serif;font-size:11.5px;letter-spacing:.06em;color:var(--ink-faint)}
+.callcard dd{margin:2px 0 0;font-family:"Bricolage Grotesque",sans-serif;font-size:21px;font-weight:600;line-height:1.1;color:var(--ink)}
+.callcard dd small{display:block;font-family:"Newsreader",serif;font-size:13px;font-weight:400;color:var(--ink-soft);margin-top:3px;line-height:1.4}
+.callcard .note{border-top:1px dashed var(--line);padding:10px 16px 12px;font-size:12.5px;color:var(--ink-faint);line-height:1.5}
+
+.forces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:38px;border-top:2px solid var(--amber);max-width:860px}
+.force{padding:14px 20px 0 0;border-right:1px solid var(--line)}
+.force:last-child{border-right:0;padding-right:0}
+.force h3{font-size:13px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;color:var(--amber);letter-spacing:.02em}
+.force p{margin:5px 0 0;font-size:15px;line-height:1.55;color:var(--ink-soft)}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:0;z-index:40;background:rgba(16,18,21,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabinner{max-width:1140px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto}
+.tabbtn{appearance:none;border:0;background:transparent;font-family:"Bricolage Grotesque",sans-serif;font-size:14.5px;color:var(--ink-faint);padding:15px 14px 12px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
+.tabbtn:hover{color:var(--ink)}
+.tabbtn[aria-selected="true"]{color:var(--amber);border-bottom-color:var(--amber);font-weight:600}
+.tabbtn:focus-visible{outline:2px solid var(--amber);outline-offset:-4px}
+
+/* ---------- panels ---------- */
+.panel{display:none;padding:44px 0 20px}
+.panel[data-open="true"]{display:block}
+.panel-head{margin-bottom:26px}
+.panel-head h2{font-size:clamp(1.55rem,3vw,2.05rem);line-height:1.12}
+.panel-head p{margin:9px 0 0;font-size:15px;color:var(--ink-soft);max-width:64ch}
+
+/* ---------- reading ---------- */
+.lesson-grid{display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:32px;align-items:start}
+.paper{background:var(--panel);border:1px solid var(--line);padding:34px 38px 30px;position:relative}
+.paper::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--amber);opacity:.8}
+.article p{margin:0 0 1.1em;font-size:17.5px;line-height:1.8;text-align:left}
+.article p.lede::first-letter{float:left;font-family:"Bricolage Grotesque",sans-serif;font-size:3.2em;line-height:.84;padding:.06em .1em 0 0;color:var(--amber);font-weight:600}
+.article .byline{font-family:"Bricolage Grotesque",sans-serif;font-size:12.5px;color:var(--ink-faint);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px;line-height:1.6}
+
+/* ---------- units ---------- */
+.u{display:inline;white-space:nowrap}
+.ck{appearance:none;-webkit-appearance:none;width:13px;height:13px;border:1px solid #5d6670;border-radius:2px;background:#0e1013;cursor:pointer;vertical-align:1px;margin:0 3px 0 0;padding:0;position:relative;flex:none;transition:background .12s,border-color .12s}
+.ck:hover{border-color:var(--amber)}
+.ck:checked{background:var(--amber);border-color:var(--amber)}
+.ck:checked::after{content:"";position:absolute;left:3.6px;top:.8px;width:3.6px;height:7.6px;border-right:1.8px solid #14171a;border-bottom:1.8px solid #14171a;transform:rotate(40deg)}
+.ck:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+.w{cursor:pointer;border-bottom:1.5px solid transparent;padding-bottom:.5px;transition:background .12s,border-color .12s;border-radius:1px}
+.w:hover{background:var(--amber-soft)}
+.w.n{color:var(--n);border-bottom-color:rgba(138,180,216,.45)}
+.w.v{color:var(--v);border-bottom-color:rgba(224,138,114,.45)}
+.w.adj{color:var(--adj);border-bottom-color:rgba(227,166,74,.45)}
+.w.adv{color:var(--adv);border-bottom-color:rgba(185,155,217,.45)}
+.w.phr{color:var(--phr);border-bottom-color:rgba(127,191,166,.45)}
+.w[role="button"]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+.su{display:inline}
+.ls{background:linear-gradient(transparent 68%,rgba(127,191,166,.18) 68%,rgba(127,191,166,.18) 94%,transparent 94%);cursor:pointer;border-radius:2px}
+.ls:hover{background:rgba(127,191,166,.14)}
+.ltag{font-family:"Bricolage Grotesque",sans-serif;font-size:10.5px;color:var(--phr);vertical-align:super;margin-left:2px}
+.su.marked .ls{background:rgba(127,191,166,.28)}
+.u.marked .w{background:rgba(227,166,74,.16)}
+
+/* ---------- rail ---------- */
+.rail{position:sticky;top:72px;display:flex;flex-direction:column;gap:16px}
+.rail-card{background:var(--panel);border:1px solid var(--line);padding:16px 16px 14px}
+.rail-card h3{font-size:13px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;color:var(--amber);margin-bottom:9px}
+.howto{list-style:none;margin:0;padding:0;counter-reset:step}
+.howto li{counter-increment:step;display:grid;grid-template-columns:16px 1fr;gap:7px;font-size:13px;line-height:1.5;color:var(--ink-soft);margin-bottom:9px}
+.howto li::before{content:counter(step);font-family:"Bricolage Grotesque",sans-serif;font-size:11.5px;font-weight:600;color:var(--amber)}
+.legend{display:grid;gap:7px}
+.legend div{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft)}
+.sw{width:22px;height:6px;border-radius:1px;flex:none}
+.sw.n{background:var(--n)}.sw.v{background:var(--v)}.sw.adj{background:var(--adj)}.sw.adv{background:var(--adv)}.sw.phr{background:var(--phr)}
+.prog{display:flex;flex-direction:column;gap:7px}
+.bar{height:4px;background:#2a3037;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .25s}
+.prog-txt{font-size:12.5px;color:var(--ink-soft)}
+.rail-btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-size:12.5px;padding:8px 12px;cursor:pointer;transition:border-color .15s,color .15s}
+.rail-btn:hover{border-color:var(--amber);color:var(--amber)}
+.rail-btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* ---------- popover ---------- */
+.pop{position:fixed;z-index:80;max-width:340px;background:#1d2228;border:1px solid #3d454e;border-top:3px solid var(--amber);box-shadow:0 18px 44px rgba(0,0,0,.5);padding:13px 15px 14px;font-size:14px;line-height:1.6}
+.pop[hidden]{display:none}
+.pop-h{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;flex-wrap:wrap;padding-right:16px}
+.pop-h b{font-family:"Bricolage Grotesque",sans-serif;font-size:16.5px;font-weight:600;color:var(--ink)}
+.pos{font-size:10.5px;letter-spacing:.04em;padding:1px 6px;border-radius:1px;background:#2a3037;color:var(--ink-soft);font-family:"Bricolage Grotesque",sans-serif}
+.pop-zh{font-family:"Noto Serif SC",serif;font-size:14.5px;color:var(--amber);margin-bottom:7px}
+.pop-tip{color:var(--ink-soft);margin-bottom:6px}
+.pop-ex{font-size:13.5px;color:var(--ink);border-top:1px dashed #3a424b;padding-top:7px;font-style:italic}
+.pop-x{position:absolute;top:7px;right:9px;border:0;background:none;color:var(--ink-faint);cursor:pointer;font-size:16px;line-height:1;padding:2px}
+.pop-x:hover{color:var(--amber)}
+
+/* ---------- blocks ---------- */
+.block{margin-top:44px}
+.block-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:20px;flex-wrap:wrap}
+.block-head h2{font-size:1.3rem;font-family:"Bricolage Grotesque",sans-serif}
+.block-head span{font-size:13px;color:var(--ink-faint)}
+
+/* ---------- quiz ---------- */
+.q{background:var(--panel);border:1px solid var(--line);padding:20px 22px 16px;margin-bottom:14px}
+.stem{display:flex;gap:10px;margin:0 0 12px;font-size:16.5px;line-height:1.6}
+.qn{font-family:"Bricolage Grotesque",sans-serif;font-size:12.5px;font-weight:600;color:var(--amber);flex:none;padding-top:3px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;margin:0 0 3px;cursor:pointer;border:1px solid transparent;transition:background .12s,border-color .12s}
+.opt:hover{background:var(--panel-2);border-color:var(--line)}
+.opt input{appearance:none;-webkit-appearance:none;width:13px;height:13px;border:1px solid #5d6670;border-radius:50%;margin:4px 0 0;flex:none;background:#0e1013;cursor:pointer;position:relative}
+.opt input:checked{border-color:var(--amber);background:var(--amber)}
+.opt input:checked::after{content:"";position:absolute;inset:3px;background:#14171a;border-radius:50%}
+.opt input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.opt span{font-size:15.5px;line-height:1.55}
+.opt.correct{background:rgba(127,191,166,.12);border-color:rgba(127,191,166,.5)}
+.opt.wrong{background:rgba(224,138,114,.1);border-color:rgba(224,138,114,.45)}
+.fb{display:none;margin-top:11px;padding:11px 13px;border-left:3px solid var(--phr);background:rgba(127,191,166,.08);font-size:14.5px;line-height:1.64}
+.fb.show{display:block}
+.fb b{font-family:"Bricolage Grotesque",sans-serif;color:var(--ink)}
+.fb .cn{display:block;margin-top:5px;font-family:"Noto Serif SC",serif;font-size:13px;color:var(--ink-soft)}
+.checkrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.btn{appearance:none;border:1px solid var(--amber);background:var(--amber);color:#14171a;font-family:"Bricolage Grotesque",sans-serif;font-size:14px;font-weight:600;padding:10px 20px;cursor:pointer;transition:opacity .15s}
+.btn:hover{opacity:.85}
+.btn.ghost{background:transparent;color:var(--amber)}
+.btn.ghost:hover{background:var(--amber-soft);opacity:1}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.score{font-size:14px;color:var(--ink-soft)}
+
+/* ---------- tables ---------- */
+.tablecard{background:var(--panel);border:1px solid var(--line);overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{font-family:"Bricolage Grotesque",sans-serif;font-size:12px;font-weight:600;text-align:left;color:var(--amber);padding:11px 14px;border-bottom:1px solid var(--line);background:#1e2329}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--line-soft);font-size:14px;vertical-align:top;line-height:1.5;color:var(--ink-soft)}
+tbody td:first-child{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;color:var(--ink)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#20262c}
+
+/* ---------- long sentences ---------- */
+.ls-card{background:var(--panel);border:1px solid var(--line);padding:20px 22px;margin-bottom:14px;border-left:3px solid var(--phr)}
+.ls-card .tag{font-family:"Bricolage Grotesque",sans-serif;font-size:11.5px;color:var(--phr);display:block;margin-bottom:8px}
+.ls-card .src{font-size:16px;line-height:1.66;margin-bottom:13px;color:var(--ink)}
+.ls-card dl{margin:0;display:grid;gap:8px}
+.ls-card dt{font-size:11.5px;font-family:"Bricolage Grotesque",sans-serif;color:var(--ink-faint)}
+.ls-card dd{margin:1px 0 0;font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
+.ls-card dd.trans{font-family:"Noto Serif SC",serif;color:var(--ink)}
+
+/* ---------- blog ---------- */
+.blog{background:var(--panel);border:1px solid var(--line);padding:42px 46px;max-width:770px;margin:0 auto}
+.blog h1{font-size:clamp(1.7rem,3.4vw,2.35rem);line-height:1.1;margin-bottom:8px}
+.blog .byline{font-size:13px;color:var(--ink-faint);margin-bottom:26px;font-style:italic;font-family:"Newsreader",serif;border-bottom:1px solid var(--line);padding-bottom:12px}
+.blog h2{font-size:1.15rem;margin:28px 0 9px;color:var(--amber);font-family:"Bricolage Grotesque",sans-serif}
+.blog p{font-size:16.5px;line-height:1.82;margin:0 0 1.02em}
+.blog p b{font-weight:600;color:var(--ink);border-bottom:2px solid rgba(227,166,74,.45)}
+.blog blockquote{margin:24px 0;padding:14px 0 14px 20px;border-left:3px solid var(--amber);font-style:italic;font-size:17px;color:var(--ink-soft)}
+.blog .wordlist{margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+.blog .wordlist h2{font-size:1.02rem;margin:0 0 10px}
+.blog .wordlist p{font-size:14.5px;line-height:1.7;margin:0 0 6px;color:var(--ink-soft)}
+
+/* ---------- speaking ---------- */
+.speak-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.qa{background:var(--panel);border:1px solid var(--line);padding:19px 21px;display:flex;flex-direction:column;gap:9px}
+.qa .set{font-family:"Bricolage Grotesque",sans-serif;font-size:11.5px;color:var(--ink-faint)}
+.qa .q{font-family:"Bricolage Grotesque",sans-serif;font-size:16px;font-weight:600;border:0;background:none;padding:0;margin:0;line-height:1.45;display:block}
+.qa .hint{font-size:12.5px;color:var(--ink-faint);margin:0}
+.qa .ans{font-size:15px;line-height:1.65;background:var(--film-2);padding:11px 13px;margin:0;color:var(--ink-soft);border-left:2px solid var(--phr)}
+.qa .ans b{font-weight:600;color:var(--ink)}
+.qa .keys{font-size:13px;color:var(--ink-faint);margin:0;border-top:1px dashed var(--line);padding-top:8px}
+.qa .keys i{font-style:normal;color:var(--amber)}
+
+.dialogue{background:var(--panel);border:1px solid var(--line);padding:24px 26px;margin-top:20px}
+.dialogue h3{font-size:1.08rem;margin-bottom:12px}
+.line{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line-soft);font-size:15.5px;line-height:1.6}
+.line:last-child{border-bottom:0}
+.line b{font-family:"Bricolage Grotesque",sans-serif;font-size:12.5px;color:var(--amber);font-weight:600}
+.line .cn{display:block;font-family:"Noto Serif SC",serif;font-size:12.5px;color:var(--ink-faint);margin-top:2px}
+
+.phrasebank{margin-top:20px;background:var(--panel);border:1px solid var(--line);padding:20px 22px}
+.phrasebank h3{font-size:1.08rem;margin-bottom:11px}
+.phr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 22px}
+.phr-item{font-size:14px;line-height:1.55;padding-bottom:6px;border-bottom:1px dashed var(--line-soft);color:var(--ink-soft)}
+.phr-item b{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;color:var(--ink)}
+.phr-item span{font-family:"Noto Serif SC",serif;font-size:12.5px;color:var(--ink-faint);margin-left:6px}
+
+/* ---------- review ---------- */
+.review{background:var(--panel);border:1px solid var(--line);padding:30px 34px}
+.review-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.review-top h2{font-size:1.35rem}
+.review-top .cnt{font-size:13px;color:var(--ink-faint)}
+.empty{font-size:15px;color:var(--ink-faint);line-height:1.7;padding:20px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);text-align:center}
+.rgroup{margin-top:20px}
+.rgroup h3{font-size:13px;font-family:"Bricolage Grotesque",sans-serif;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.rgroup h3 em{font-style:normal;font-size:11.5px;color:var(--ink-faint)}
+.ritem{display:grid;grid-template-columns:minmax(0,188px) minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--line-soft)}
+.ritem .head{display:flex;flex-direction:column;gap:3px}
+.ritem .head b{font-family:"Bricolage Grotesque",sans-serif;font-size:16px;color:var(--ink)}
+.ritem .head .pos{display:inline-block;align-self:flex-start}
+.ritem .body{font-size:14.5px;line-height:1.62;color:var(--ink-soft)}
+.ritem .body .zh{font-family:"Noto Serif SC",serif;color:var(--amber);display:block;margin-bottom:3px}
+.ritem .body .ex{display:block;margin-top:4px;font-style:italic;color:var(--ink)}
+
+footer{margin-top:60px;padding:24px 0 44px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-faint);line-height:1.8}
+footer b{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;color:var(--ink-soft)}
+
+@media (max-width:980px){
+  .lesson-grid{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static;flex-direction:row;flex-wrap:wrap}
+  .rail-card{flex:1 1 210px}
+  .hero-main{grid-template-columns:minmax(0,1fr)}
+  .callcard{max-width:340px}
+  .forces{grid-template-columns:minmax(0,1fr)}
+  .force{border-right:0;border-bottom:1px solid var(--line);padding:12px 0}
+  .force:last-child{border-bottom:0}
+  .paper{padding:24px 20px}
+  .speak-grid,.phr-grid{grid-template-columns:minmax(0,1fr)}
+  .blog{padding:28px 22px}
+  .review{padding:22px 18px}
+  .ritem{grid-template-columns:minmax(0,1fr);gap:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  body{background:#fff;color:#111;background-image:none}
+  .tabs,.rail,.checkrow,.pop,footer,.strip,.callcard{display:none!important}
+  .panel{display:block!important;page-break-before:always;background:#fff}
+  .paper,.q,.blog,.review,.qa,.tablecard,.ls-card{border-color:#999;background:#fff}
+  .article p,.blog p,.ritem .body{color:#111}
+  .w.n,.w.v,.w.adj,.w.adv,.w.phr{color:#111!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="strip" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="topline">
+      <div class="kicker">Daily Zhihu English &nbsp;/&nbsp; <b>知 乎 热 榜 · 英 语 精 读</b></div>
+      <div class="meta">2026-11-18 &nbsp;·&nbsp; Wednesday &nbsp;·&nbsp; Topic 08 &nbsp;·&nbsp; CET-6 Level</div>
+    </div>
+    <div class="hero-main">
+      <div>
+        <h1><span>The Frame</span><span><em>Without</em> a Body</span></h1>
+        <p class="dek">A ten-episode series, made with no camera and no cast, reportedly cost as much as a few seconds of a blockbuster. The interesting question is not whether the machines can act — it is who gets paid when they can.</p>
+        <p class="zh-line">今日知乎热榜：现在的AI剧制作越来越精良，不久的将来，它是否会完全抢占真人剧市场？</p>
+      </div>
+      <div class="callcard">
+        <div class="head"><span>CALL SHEET / COST</span><i>2026</i></div>
+        <dl>
+          <div><dt>ONE EPISODE · 8 MIN</dt><dd>¥20,000<small>reported cost, generated series</small></dd></div>
+          <div><dt>ONE SEASON · 10 EPISODES</dt><dd>¥200,000<small>reported total</small></dd></div>
+          <div><dt>SAME LOOK, REAL CAST</dt><dd>¥300–400M<small>figure circulated in the thread</small></dd></div>
+        </dl>
+        <div class="note">Figures come from the Zhihu discussion and are treated here as claims, not audited accounts.</div>
+      </div>
+    </div>
+    <div class="forces">
+      <div class="force"><h3>Cost</h3><p>Generating an image is now cheaper than lighting one.</p></div>
+      <div class="force"><h3>Control</h3><p>No scandals, no ageing, no re-shoots.</p></div>
+      <div class="force"><h3>Presence</h3><p>What a known face still sells, and a model cannot.</p></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson parts">
+  <div class="tabinner" role="tablist">
+    <button class="tabbtn" role="tab" aria-selected="true" data-t="reading">Reading · CET-6</button>
+    <button class="tabbtn" role="tab" aria-selected="false" data-t="blog">Blog · 5-min read</button>
+    <button class="tabbtn" role="tab" aria-selected="false" data-t="speaking">Speaking · Beginner</button>
+    <button class="tabbtn" role="tab" aria-selected="false" data-t="review">My Review</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ===== PART: READING ===== -->
+<section class="panel" id="reading" data-open="true" role="tabpanel">
+  <div class="panel-head">
+    <h2>Reading: the price of a face</h2>
+    <p>Read once for meaning. Then tick the box in front of any word or sentence you are unsure about — it is collected, with a full explanation, in <b>My Review</b> at the end. Click a coloured word to see its meaning immediately.</p>
+  </div>
+
+  <div class="lesson-grid">
+    <article class="paper article" id="article">
+      <p class="byline">Passage · CET-6 · about 330 words &nbsp;|&nbsp; Source topic: Zhihu question on AI drama vs live-action</p>
+
+<p class="lede">In 2026 a ten-episode science-fiction series arrived online, made without a camera, a set or a single <span class="w n" data-k="performer">performer</span>. Each eight-minute episode <span class="w adv" data-k="reportedly">reportedly</span> cost about 20,000 yuan; the whole season, roughly 200,000 — a sum that a live-action production of <span class="w adj" data-k="comparable">comparable</span> <span class="w n" data-k="spectacle">spectacle</span> would spend on a few seconds of <span class="w n" data-k="footage">footage</span>. The comparison <span class="w v" data-k="circulate">circulated</span> on Zhihu within hours: the same look, one reader claimed, would cost 300 to 400 million yuan with real actors, of whom the most expensive might take 30 million for a supporting role.</p>
+
+<p>The claim is easy to <span class="w v" data-k="mock">mock</span> and easier to believe. <span class="ls" data-k="s1">What has changed is not that images can be <span class="w v" data-k="fabricate">fabricated</span> — cinema has fabricated them for a century — but that the fabrication has become cheap, fast and available to people with no crew.</span> <span class="ls" data-k="s2">A generated actress does not forget her lines, age out of a role, or appear in a scandal that forces a platform to pull the show.</span> Studios call this <span class="w n" data-k="stability">stability</span>; critics call it a <span class="w phr" data-k="hollowout">hollowing out</span>.</p>
+
+<p>Yet “taking over the market” is a phrase that hides a question: which market? Blockbusters sell the <span class="w n" data-k="presence">presence</span> of specific bodies — the face you recognise, the voice you have heard for twenty years. <span class="ls" data-k="s3">Generated faces have no <span class="w n" data-k="biography">biography</span>, and audiences are quick to detect the absence.</span> Meanwhile, the bottom of the market — wedding videos, local advertisements, training films — is already being <span class="w v" data-k="absorb">absorbed</span> quietly, without anyone writing an essay about it.</p>
+
+<p>The sharper risk lies elsewhere. <span class="ls" data-k="s4">When a season costs less than a day of <span class="w n" data-k="catering">catering</span>, the people who lose work first are not stars but the crews below them: the focus puller, the <span class="w n" data-k="costumer">costumer</span>, the editor's assistant.</span> And the <span class="w n" data-k="savings">savings</span> do not automatically return to viewers; they return to whoever owns the model.</p>
+
+<p>None of this means the technology is a passing <span class="w n" data-k="fashion">fashion</span>. It means the phrase “AI drama” describes a <span class="w n" data-k="budget">budget</span>, not an art form. <span class="ls" data-k="s5">The interesting question is not whether machines can <span class="w v" data-k="imitate">imitate</span> actors, but who keeps the difference between <span class="w n" data-k="imitation">imitation</span> and <span class="w n" data-k="performance">performance</span> — and who is paid for it.</span></p>
+
+<p style="font-size:13px;color:#878279;margin-top:26px;padding-top:12px;border-top:1px solid #333a42;font-family:'Bricolage Grotesque',sans-serif">Words: 327 &nbsp;·&nbsp; Level: CET-6 &nbsp;·&nbsp; Topic 08</p>
+    </article>
+
+    <aside class="rail">
+      <div class="rail-card">
+        <h3>How to use this page</h3>
+        <ol class="howto">
+          <li>Tick a box in front of any word or sentence you do not fully know.</li>
+          <li>Click the coloured word itself for its Chinese meaning and an example.</li>
+          <li>Marked items collect automatically in <b>My Review</b>.</li>
+        </ol>
+      </div>
+      <div class="rail-card">
+        <h3>Colour key (part of speech)</h3>
+        <div class="legend">
+          <div><i class="sw n"></i>noun (n.)</div>
+          <div><i class="sw v"></i>verb (v.)</div>
+          <div><i class="sw adj"></i>adjective (adj.)</div>
+          <div><i class="sw adv"></i>adverb (adv.)</div>
+          <div><i class="sw phr"></i>phrase / long sentence</div>
+        </div>
+      </div>
+      <div class="rail-card">
+        <h3>Marked for review</h3>
+        <div class="prog">
+          <div class="bar"><i id="progbar"></i></div>
+          <div class="prog-txt"><span id="progtxt">0 items marked</span></div>
+        </div>
+        <button class="rail-btn" id="jumpreview" style="margin-top:12px;width:100%">Go to review →</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="block" id="questions">
+    <div class="block-head"><h2>Reading comprehension</h2><span>5 questions · one answer each</span></div>
+    <div id="qlist"><div class="q" data-q="q1" data-ans="B">
+  <p class="stem"><span class="qn">Q1</span><span>Which statement best captures the author's central argument?</span></p>
+  <label class="opt"><input type="radio" name="q1" value="A"><span>A. Generated drama is now technically indistinguishable from live-action.</span></label>
+  <label class="opt"><input type="radio" name="q1" value="B"><span>B. Cheap generation will reshape production, but “taking over” depends on what audiences buy and on where the savings go.</span></label>
+  <label class="opt"><input type="radio" name="q1" value="C"><span>C. Human actors will disappear from the industry within a decade.</span></label>
+  <label class="opt"><input type="radio" name="q1" value="D"><span>D. The reported cost of the series was exaggerated.</span></label>
+  <div class="fb"><b>B is correct.</b> The passage grants the cost collapse, then splits the market into top / bottom and ends by asking who is paid — a conditional, not a forecast of disappearance.<span class="cn">全文结构：先承认成本优势，再讨论“哪个市场”“谁获益”，结论是有条件的影响，而不是“演员消失”。</span></div>
+</div>
+
+<div class="q" data-q="q2" data-ans="B">
+  <p class="stem"><span class="qn">Q2</span><span>The figures 200,000 yuan and 300–400 million yuan are used mainly to ______.</span></p>
+  <label class="opt"><input type="radio" name="q2" value="A"><span>A. prove that the generated series is better made</span></label>
+  <label class="opt"><input type="radio" name="q2" value="B"><span>B. show the size of the cost gap that makes generated production attractive</span></label>
+  <label class="opt"><input type="radio" name="q2" value="C"><span>C. argue that star salaries are unreasonable</span></label>
+  <label class="opt"><input type="radio" name="q2" value="D"><span>D. explain why cinema tickets have become expensive</span></label>
+  <div class="fb"><b>B is correct.</b> The paragraph is about a ratio, not about quality: the look is held constant and only the price changes. Salary is a detail inside the comparison, not its point.<span class="cn">两个数字的作用是制造“同效果、不同价”的对比，说明生成的吸引力来自成本差；明星片酬只是对比里的细节。</span></div>
+</div>
+
+<div class="q" data-q="q3" data-ans="B">
+  <p class="stem"><span class="qn">Q3</span><span>By saying that generated faces “have no biography”, the author means that ______.</span></p>
+  <label class="opt"><input type="radio" name="q3" value="A"><span>A. no personal data about them is stored anywhere</span></label>
+  <label class="opt"><input type="radio" name="q3" value="B"><span>B. audiences value stars as lived histories, which a synthetic face cannot supply</span></label>
+  <label class="opt"><input type="radio" name="q3" value="C"><span>C. their fictional life stories are poorly written</span></label>
+  <label class="opt"><input type="radio" name="q3" value="D"><span>D. the technology cannot reproduce facial expressions</span></label>
+  <div class="fb"><b>B is correct.</b> “The face you recognise, the voice you have heard for twenty years” defines what a biography is doing in this argument: it is accumulated recognition, not paperwork.<span class="cn">前一句已经解释：你认得的那张脸、听了二十年的声音。biography 在这里指“被观众共同经历过的历史”，不是档案资料。</span></div>
+</div>
+
+<div class="q" data-q="q4" data-ans="B">
+  <p class="stem"><span class="qn">Q4</span><span>“The phrase ‘AI drama’ describes a budget, not an art form” suggests that ______.</span></p>
+  <label class="opt"><input type="radio" name="q4" value="A"><span>A. AI drama has no artistic value whatsoever</span></label>
+  <label class="opt"><input type="radio" name="q4" value="B"><span>B. what currently defines it is its cost structure rather than an established tradition of craft</span></label>
+  <label class="opt"><input type="radio" name="q4" value="C"><span>C. budgets matter more than scripts in any production</span></label>
+  <label class="opt"><input type="radio" name="q4" value="D"><span>D. every art form begins as a budget</span></label>
+  <div class="fb"><b>B is correct.</b> “Not an art form” is a comment on maturity, not on worth: the label names a production method that has not yet built its own craft standards. A overstates; C and D generalise beyond the text.<span class="cn">“不是一种艺术形式”说的是它还没有形成自身的创作传统与评判标准，而不是“毫无艺术价值”。</span></div>
+</div>
+
+<div class="q" data-q="q5" data-ans="C">
+  <p class="stem"><span class="qn">Q5</span><span>Which statement would the author most likely agree with?</span></p>
+  <label class="opt"><input type="radio" name="q5" value="A"><span>A. Savings from automation naturally reach audiences.</span></label>
+  <label class="opt"><input type="radio" name="q5" value="B"><span>B. The first jobs to disappear are those of the highest-paid stars.</span></label>
+  <label class="opt"><input type="radio" name="q5" value="C"><span>C. Savings tend to concentrate with whoever owns the technology, while mid-level craft work disappears.</span></label>
+  <label class="opt"><input type="radio" name="q5" value="D"><span>D. Generated drama is a passing fashion.</span></label>
+  <div class="fb"><b>C is correct.</b> The fourth paragraph says exactly this: the savings “return to whoever owns the model”, and the losses fall on crews rather than stars.<span class="cn">第四段原句：省下的钱不会自动回到观众手里，而是回到模型的所有者；先失去工作的是基层剧组而不是明星。</span></div>
+</div></div>
+    <div class="checkrow">
+      <button class="btn" id="checkans">Check my answers</button>
+      <button class="btn ghost" id="resetans">Reset</button>
+      <span class="score" id="scoretxt"></span>
+    </div>
+  </div>
+
+  <div class="block" id="vocab-summary">
+    <div class="block-head"><h2>Vocabulary summary</h2><span>21 key words from the passage</span></div>
+    <div class="tablecard">
+      <table>
+        <colgroup><col style="width:20%"><col style="width:10%"><col style="width:20%"><col style="width:50%"></colgroup>
+        <thead><tr><th>Word</th><th>Part</th><th>Meaning</th><th>Collocation / note</th></tr></thead>
+        <tbody>
+          <tr><td>performer</td><td>n.</td><td>表演者；演员</td><td>a live performer 现场表演者；perform (v.) / performance (n.)</td></tr>
+          <tr><td>reportedly</td><td>adv.</td><td>据报道；据称</td><td>用于转述未经证实的数字：reportedly cost… 注意它是在给消息来源打折扣</td></tr>
+          <tr><td>comparable</td><td>adj.</td><td>可比的；相当的</td><td>comparable to / with sth；comparison (n.) / compare (v.)</td></tr>
+          <tr><td>spectacle</td><td>n.</td><td>壮观场面；视觉奇观</td><td>a visual spectacle；make a spectacle of oneself 出丑（贬义）</td></tr>
+          <tr><td>footage</td><td>n.</td><td>（影片）素材；片段</td><td>不可数：a few seconds of footage / archive footage 影像资料</td></tr>
+          <tr><td>circulate</td><td>v.</td><td>传播；流传</td><td>rumours circulate；circulate a video 转发视频</td></tr>
+          <tr><td>mock</td><td>v.</td><td>嘲笑；嘲弄</td><td>mock sb for sth；adj. 模拟的（a mock exam 模拟考）</td></tr>
+          <tr><td>fabricate</td><td>v.</td><td>制造；编造</td><td>fabricate an image / a story；fabrication (n.) 捏造</td></tr>
+          <tr><td>stability</td><td>n.</td><td>稳定性</td><td>stable (adj.)；本文指“不会出事、不会塌房”的可控性</td></tr>
+          <tr><td>hollowing out</td><td>phr.</td><td>被掏空；空心化</td><td>hollow out an industry 掏空一个行业；此处指行业内部被抽走</td></tr>
+          <tr><td>presence</td><td>n.</td><td>存在感；在场</td><td>stage presence 舞台气场；in the presence of sb 当着某人的面</td></tr>
+          <tr><td>biography</td><td>n.</td><td>生平；个人经历</td><td>此处引申为“被观众共同经历过的历史”，不是“传记”</td></tr>
+          <tr><td>absorb</td><td>v.</td><td>吸收；吞并</td><td>be absorbed into sth；absorb costs 承担成本</td></tr>
+          <tr><td>catering</td><td>n.</td><td>餐饮供应</td><td>film catering 剧组供餐；cater for sb 为……提供饮食</td></tr>
+          <tr><td>costumer</td><td>n.</td><td>服装师</td><td>注意与 customer（顾客）只差一个字母，含义完全不同</td></tr>
+          <tr><td>savings</td><td>n.</td><td>节省下来的钱；积蓄</td><td>cost savings 成本节约；life savings 一生积蓄</td></tr>
+          <tr><td>fashion</td><td>n.</td><td>（此处）一时风尚</td><td>a passing fashion 一时的潮流；in fashion 流行</td></tr>
+          <tr><td>budget</td><td>n.</td><td>预算</td><td>on a budget 预算有限；budget production 低成本制作</td></tr>
+          <tr><td>imitate</td><td>v.</td><td>模仿</td><td>imitate sb's voice；imitate a style</td></tr>
+          <tr><td>imitation</td><td>n.</td><td>模仿；仿制品</td><td>a cheap imitation 廉价仿品；imitation is not the thing itself</td></tr>
+          <tr><td>performance</td><td>n.</td><td>表演；演出</td><td>give a performance；a performance of Hamlet</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="block" id="longsent-summary">
+    <div class="block-head"><h2>Long sentence summary</h2><span>5 sentences worth reading twice</span></div>
+    <div>
+      <div class="ls-card">
+        <span class="tag">L1 · 主语从句 + not…but… + 破折号插入</span>
+        <p class="src">What has changed is not that images can be fabricated — cinema has fabricated them for a century — but that the fabrication has become cheap, fast and available to people with no crew.</p>
+        <dl>
+          <dt>Structure</dt>
+          <dd>What has changed 是主语从句，is 后面接两个 that 从句构成 not A but B：A = that images can be fabricated，B = that the fabrication has become cheap…。中间破折号内是插入语，补充理由。</dd>
+          <dt>Grammar point</dt>
+          <dd>not…but… 的重点永远在 but 之后。插入语里的 cinema has fabricated them 用现在完成时，表示“一个世纪以来一直在做”。</dd>
+          <dt>Translation</dt>
+          <dd class="trans">真正改变的不是“图像可以被伪造”这件事——电影伪造图像已经一百年了——而是伪造变得便宜、快速，而且没有剧组的人也能做。</dd>
+        </dl>
+      </div>
+
+      <div class="ls-card">
+        <span class="tag">L2 · 三项并列谓语 + 定语从句</span>
+        <p class="src">A generated actress does not forget her lines, age out of a role, or appear in a scandal that forces a platform to pull the show.</p>
+        <dl>
+          <dt>Structure</dt>
+          <dd>主语 A generated actress + 否定谓语 does not forget / (does not) age out of / (does not) appear in，三个动词共用前面的 does not。that forces a platform to pull the show 是定语从句修饰 scandal。</dd>
+          <dt>Grammar point</dt>
+          <dd>否定句中并列的动词只否定一次，后两个动词省略 does not。force sb to do sth 是“迫使某人做某事”。</dd>
+          <dt>Translation</dt>
+          <dd class="trans">一个由算法生成的演员不会忘词，不会因为年龄增长而不再适合某个角色，也不会卷入迫使平台下架该剧的丑闻。</dd>
+        </dl>
+      </div>
+
+      <div class="ls-card">
+        <span class="tag">L3 · 抽象名词作主语 + 形容词补语</span>
+        <p class="src">Generated faces have no biography, and audiences are quick to detect the absence.</p>
+        <dl>
+          <dt>Structure</dt>
+          <dd>两个分句由 and 并列。第二句是“be + 形容词 + to do”结构：are quick to detect = 很快就能察觉。the absence 是名词化的“缺席”，回指 no biography。</dd>
+          <dt>Grammar point</dt>
+          <dd>be quick / slow / eager / reluctant to do 是高频形容词不定式结构。the absence 用定冠词，表示“刚才提到的那种缺失”。</dd>
+          <dt>Translation</dt>
+          <dd class="trans">生成的脸没有生平，而观众很快就能察觉到这种“空”。</dd>
+        </dl>
+      </div>
+
+      <div class="ls-card">
+        <span class="tag">L4 · when 状语从句 + not…but… + 冒号列举</span>
+        <p class="src">When a season costs less than a day of catering, the people who lose work first are not stars but the crews below them: the focus puller, the costumer, the editor's assistant.</p>
+        <dl>
+          <dt>Structure</dt>
+          <dd>When 引导时间/条件状语从句；主句主干 the people … are not stars but the crews；who lose work first 是定语从句；冒号后三个名词短语是对 the crews 的具体列举。</dd>
+          <dt>Grammar point</dt>
+          <dd>less than a day of catering 是价格对比的修辞：一整季的制作费还不如剧组一天的饭钱。</dd>
+          <dt>Translation</dt>
+          <dd class="trans">当一整季的成本还不到剧组一天的餐费时，最先失去工作的不是明星，而是他们下面的剧组人员：跟焦员、服装师、剪辑助理。</dd>
+        </dl>
+      </div>
+
+      <div class="ls-card">
+        <span class="tag">L5 · 表语从句并列 + 破折号追加</span>
+        <p class="src">The interesting question is not whether machines can imitate actors, but who keeps the difference between imitation and performance — and who is paid for it.</p>
+        <dl>
+          <dt>Structure</dt>
+          <dd>主干 The question is not A but B，A 和 B 都是疑问词引导的表语从句：whether machines can imitate actors / who keeps the difference…。破折号后 and who is paid for it 与前面的 who 并列。</dd>
+          <dt>Grammar point</dt>
+          <dd>whether 引导表语从句时不能用 if。keep the difference between A and B = 守住 A 与 B 之间的区别。</dd>
+          <dt>Translation</dt>
+          <dd class="trans">真正有意思的问题不是机器能不能模仿演员，而是谁来守住“模仿”与“表演”之间的界线——以及谁为此拿到报酬。</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- == PART: BLOG == -->
+<section class="panel" id="blog" role="tabpanel">
+  <div class="panel-head" style="max-width:770px;margin:0 auto 26px">
+    <h2>A five-minute read, in plain English</h2>
+    <p>Same idea as the passage, told as a story. Short sentences, ordinary grammar. Read it once without stopping, then once with a pencil.</p>
+  </div>
+
+  <article class="blog">
+    <h1>The Actress Who Doesn't Exist</h1>
+    <p class="byline">Daily Zhihu English · Topic 08 · 18 November 2026 · about 5 minutes</p>
+
+    <h2>A show with no people in it</h2>
+    <p>Last week a friend sent me a science-fiction series. Ten episodes. Eight minutes each. I watched two and assumed it was a normal production with a small budget: bad lighting, cheap sets, unknown actors.</p>
+    <p>Then he told me there were no actors. No set. No camera. Every frame was generated. The whole season reportedly cost about 200,000 yuan, which is maybe the price of one day of food on a real film set. Someone in the Zhihu thread did the maths: the same look, made the old way, would cost 300 to 400 million.</p>
+    <p>I did not believe the second number. I did believe the first one. That gap is the whole story.</p>
+
+    <h2>Why it suddenly looks good</h2>
+    <p>Two years ago, generated video looked like a dream someone was describing badly. Faces went soft. Hands melted. People walked like they were underwater. Then the models learned from a few hundred million clips, and the small things started to work: a strand of hair moving in the wind, a shadow changing as the character turns, a micro-expression that lasts half a second.</p>
+    <p>That half-second is what used to cost money. A good actor can do it. A bad actor cannot. Now a model can, for free, forever, at three in the morning.</p>
+
+    <h2>What a studio is really buying</h2>
+    <p>Imagine you run a platform. Your star is expensive, tired, and one bad night away from a scandal. Your schedule depends on weather, visas, and whether an actor's face still matches the character's age. Then someone offers you a performer who never forgets a line, never ages, never argues, and never gets cancelled.</p>
+    <p>That is not a small improvement. That is a solution to the worst problems in the business. Fans online have a phrase for it: a star who can never be ruined.</p>
+
+    <h2>The thing a fake face cannot do</h2>
+    <p>But here is what I noticed while watching: I did not care. The face was beautiful and completely empty. Not badly made — empty. I had never seen that person grow up, get interviewed, give a bad performance and come back better. There was no history behind the eyes.</p>
+    <p>We do not only watch characters. We watch people. Half the pleasure of a film star is accumulated: the voice you know from a film your parents liked, the face that looks a little older this year. A generated face has no biography, and the audience can feel the missing part even when it cannot name it.</p>
+
+    <h2>Who loses first</h2>
+    <p>Everyone talks about actors. That is not where the change starts. It starts one layer down: the person who pulls focus, the person who makes the costumes fit, the assistant who logs every take. Those jobs are paid by the day and disappear quietly when a production stops needing a set.</p>
+    <p>The bottom of the market is already gone. Wedding videos, local ads, training films, the little videos on a shop's homepage — nobody writes essays about those, and nobody misses the crews, because nobody knew their names.</p>
+
+    <h2>Follow the money</h2>
+    <p>One more thing, and it is the part people skip. When a season costs less, the money does not automatically become cheaper tickets or better stories. It goes to whoever owns the model, the compute, and the platform. Cost savings are not a gift. They are a transfer.</p>
+    <p>So the real question is not "will AI take over television?" The real question is "when it gets cheaper, who keeps the difference — and what do we still want to watch?"</p>
+
+    <blockquote>A face can be generated in seconds. A reason to watch it takes much longer.</blockquote>
+
+    <div class="wordlist">
+      <h2>Five words to take away</h2>
+      <p><b>fabricate</b> (v.) — you can fabricate evidence, and now you can fabricate a whole scene.</p>
+      <p><b>presence</b> (n.) — she has real presence on stage; you cannot look away.</p>
+      <p><b>biography</b> (n.) — the actor's biography is part of what we watch.</p>
+      <p><b>absorb</b> (v.) — small studios were absorbed into one big platform.</p>
+      <p><b>imitation</b> (n.) — an imitation can be perfect and still feel empty.</p>
+    </div>
+  </article>
+</section>
+
+<!-- == PART: SPEAKING == -->
+<section class="panel" id="speaking" role="tabpanel">
+  <div class="panel-head">
+    <h2>Speaking: say it out loud, even badly</h2>
+    <p>Ten short questions at beginner level. Answer in your own words first, then compare with the suggested answer. Speaking is a physical skill — reading silently does not build it.</p>
+  </div>
+
+  <div class="speak-grid">
+    <div class="qa">
+      <span class="set">Set A · Warm up</span>
+      <p class="q">Do you watch short dramas?</p>
+      <p class="hint">One sentence for the answer, one sentence for the reason.</p>
+      <p class="ans">Sometimes. I watch them on the bus, because one episode is only a few minutes.</p>
+      <p class="keys">Useful: <i>sometimes</i> · <i>on the bus</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">Set A · Warm up</span>
+      <p class="q">What kind of shows do you like?</p>
+      <p class="hint">Name a type, then one example.</p>
+      <p class="ans">I like detective shows. My favourite is about a police officer in a small town.</p>
+      <p class="keys">Useful: <i>I like…</i> · <i>my favourite is…</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">Set A · Warm up</span>
+      <p class="q">Have you ever seen a video made by AI?</p>
+      <p class="hint">Present perfect: have you ever + past participle.</p>
+      <p class="ans">Yes, I have. Someone sent me one last month. I thought it was real at first.</p>
+      <p class="keys">Useful: <i>I thought it was real</i> · <i>at first</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">Set B · Talk about the idea</span>
+      <p class="q">Would you watch a whole series with no real actors?</p>
+      <p class="hint">Choose a side. "I would… because…" is enough.</p>
+      <p class="ans">Maybe one or two episodes, but not ten. I think I would lose interest, because there is nobody to follow.</p>
+      <p class="keys">Useful: <i>maybe… but not…</i> · <i>lose interest</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">Set B · Talk about the idea</span>
+      <p class="q">Do you think AI actors will replace real ones?</p>
+      <p class="hint">Give a yes, a no, or a "partly" — then one reason.</p>
+      <p class="ans">Partly. I think they will replace cheap productions, but not famous actors. People still want to see a real person.</p>
+      <p class="keys">Useful: <i>partly</i> · <i>still want to see…</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">Set B · Talk about the idea</span>
+      <p class="q">What would you miss if actors disappeared?</p>
+      <p class="hint">Try "I would miss…" plus a small detail.</p>
+      <p class="ans">I would miss interviews and behind-the-scenes videos. The person outside the role is half the fun.</p>
+      <p class="keys">Useful: <i>behind-the-scenes</i> · <i>half the fun</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">Set C · Daily chat</span>
+      <p class="q">How much time do you spend watching shows each day?</p>
+      <p class="hint">Give a rough number, then a comment.</p>
+      <p class="ans">Maybe one hour on weekdays. Too much, honestly. I usually watch while I eat.</p>
+      <p class="keys">Useful: <i>on weekdays</i> · <i>honestly</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">Set C · Daily chat</span>
+      <p class="q">Do you prefer the cinema or watching at home?</p>
+      <p class="hint">Use "prefer A to B" or "I'd rather…".</p>
+      <p class="ans">I prefer watching at home. It is cheaper, and I can stop whenever I want.</p>
+      <p class="keys">Useful: <i>prefer A to B</i> · <i>whenever I want</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">Set C · Daily chat</span>
+      <p class="q">Who do you usually watch shows with?</p>
+      <p class="hint">Name the person and one habit you share.</p>
+      <p class="ans">Usually with my sister. We talk over the whole episode, which annoys her husband.</p>
+      <p class="keys">Useful: <i>talk over…</i> · <i>which annoys…</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">Set C · Daily chat</span>
+      <p class="q">What are you watching these days?</p>
+      <p class="hint">Present continuous is natural here: I'm watching…</p>
+      <p class="ans">I'm watching an old crime series. It is slow, but the writing is very good.</p>
+      <p class="keys">Useful: <i>I'm watching…</i> · <i>the writing is good</i></p>
+    </div>
+  </div>
+
+  <div class="dialogue">
+    <h3>Mini dialogue · practise out loud, two voices</h3>
+    <div class="line"><b>A</b><div>Did you see that new series? The one with no actors.<span class="cn">你看那个新剧了吗？就是没有演员那个。</span></div></div>
+    <div class="line"><b>B</b><div>Yes, someone sent it to me. I honestly could not tell at first.<span class="cn">看了，有人发给我。说实话我一开始没看出来。</span></div></div>
+    <div class="line"><b>A</b><div>Me neither. The hair moving in the wind really fooled me.<span class="cn">我也是。头发在风里飘那段真把我骗过去了。</span></div></div>
+    <div class="line"><b>B</b><div>But I stopped after two episodes. It felt empty somehow.<span class="cn">但我看了两集就停了。总觉得有点空。</span></div></div>
+    <div class="line"><b>A</b><div>I know what you mean. There is no person to follow.<span class="cn">我明白你的意思。没有一个人可以跟着看。</span></div></div>
+    <div class="line"><b>B</b><div>Exactly. Cheap to make, hard to care about.<span class="cn">对。做起来便宜，但很难真的在意。</span></div></div>
+  </div>
+
+  <div class="phrasebank">
+    <h3>Ten phrases you can use today</h3>
+    <div class="phr-grid">
+      <div class="phr-item"><b>I couldn't tell at first.</b><span>我一开始没看出来。</span></div>
+      <div class="phr-item"><b>It really fooled me.</b><span>真把我骗过去了。</span></div>
+      <div class="phr-item"><b>It felt a bit empty.</b><span>感觉有点空。</span></div>
+      <div class="phr-item"><b>I know what you mean.</b><span>我明白你的意思。</span></div>
+      <div class="phr-item"><b>Cheap to make, hard to care about.</b><span>做起来便宜，却很难让人上心。</span></div>
+      <div class="phr-item"><b>It looks real, but it isn't.</b><span>看着真，但不是真的。</span></div>
+      <div class="phr-item"><b>That's a fair point.</b><span>这话说得在理。</span></div>
+      <div class="phr-item"><b>I'd watch one episode, not ten.</b><span>我会看一集，不会看十集。</span></div>
+      <div class="phr-item"><b>It depends on the story.</b><span>那要看故事怎么样。</span></div>
+      <div class="phr-item"><b>Anyway, what about you?</b><span>那你呢？</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- == PART: REVIEW == -->
+<section class="panel" id="review" role="tabpanel">
+  <div class="panel-head">
+    <h2>My review: everything you marked</h2>
+    <p>Each item you ticked in the reading is collected here with a full explanation, so this page doubles as your revision sheet. Marks are saved in this browser — close the page and they will still be there.</p>
+  </div>
+
+  <div class="review">
+    <div class="review-top">
+      <h2 id="rev-title">Nothing marked yet</h2>
+      <div class="cnt" id="rev-count">0 words · 0 sentences</div>
+    </div>
+    <div class="empty" id="rev-empty">Go back to the reading, tick the box in front of any word or sentence you are not confident about, and a detailed note will appear here automatically. You can untick at any time.</div>
+    <div class="rgroup" id="rev-words" hidden>
+      <h3>Words <em>— meaning, usage, example</em></h3>
+      <div id="rev-words-list"></div>
+    </div>
+    <div class="rgroup" id="rev-sent" hidden>
+      <h3>Long sentences <em>— structure and translation</em></h3>
+      <div id="rev-sent-list"></div>
+    </div>
+    <div class="checkrow" style="margin-top:22px">
+      <button class="btn ghost" id="clearall">Clear all marks</button>
+      <button class="btn ghost" id="backread">Back to reading</button>
+    </div>
+  </div>
+
+  <div class="block" style="margin-top:24px">
+    <div class="block-head"><h2>Suggested study loop</h2><span>20 minutes, once a day</span></div>
+    <div class="review" style="padding:20px 24px">
+      <p style="font-size:15.5px;line-height:1.75;margin:0 0 10px;color:var(--ink-soft)">Read the passage once without stopping (5 min). Read it again and tick what you do not know (5 min). Open <b>My review</b> and read the notes out loud (5 min). Then answer the five questions without looking back (5 min). Tomorrow, start from <b>My review</b> and untick only the items you have really learned.</p>
+      <p style="font-size:14.5px;color:var(--ink-faint);margin:0;font-style:italic">One rule that matters: a word counts as learned only when you can use it in your own sentence.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="pop" id="pop" hidden role="dialog" aria-live="polite">
+  <button class="pop-x" id="popx" aria-label="close">×</button>
+  <div class="pop-h"><b id="popw"></b><span class="pos" id="poppos"></span></div>
+  <div class="pop-zh" id="popzh"></div>
+  <div class="pop-tip" id="poptip"></div>
+  <div class="pop-ex" id="popex"></div>
+</div>
+
+<script id="gloss-data" type="application/json">
+{
+"performer":{"w":"performer","pos":"n.","c":"n","kind":"word","zh":"表演者；演员","tip":"泛指在观众面前表演的人，比 actor 更宽（也包括歌手、舞者、杂技演员）。动词 perform，名词 performance。文中 a single performer 强调“连一个真人表演者都没有”。","ex":"The show has no live performers, only generated faces. 这个节目没有真人表演者，只有生成的脸。"},
+"reportedly":{"w":"reportedly","pos":"adv.","c":"adv","kind":"word","zh":"据报道；据称","tip":"用来标明“这个数字是转述来的，我没核实”。新闻英语里非常高频，作用是给信息降级。与 allegedly（据称，多用于指控）近似但不等同。","ex":"The season reportedly cost 200,000 yuan. 据报道，这一季花了二十万元。"},
+"comparable":{"w":"comparable","pos":"adj.","c":"adj","kind":"word","zh":"可比的；相当的","tip":"comparable to / with sth 表示“可与……相比”。注意它的副词 comparatively 是“相对而言”，不等于“可以比较”。名词 comparison。","ex":"The two productions are comparable in length, not in cost. 两部作品时长相当，成本却不可比。"},
+"spectacle":{"w":"spectacle","pos":"n.","c":"n","kind":"word","zh":"壮观场面；视觉奇观","tip":"指宏大、值得一看的场面（火星、大型演出、灾难现场）。a visual spectacle 视觉奇观。贬义短语 make a spectacle of oneself = 当众出丑。","ex":"The finale is pure spectacle: fire, rain and a thousand extras. 大结局纯粹是视觉奇观：火、雨和上千名群演。"},
+"footage":{"w":"footage","pos":"n.","c":"n","kind":"word","zh":"（影片）素材；片段","tip":"不可数名词，指已经拍好的影像素材。a few seconds of footage 几秒钟画面；archive footage 档案影像。不能加 -s。","ex":"The trailer uses two seconds of footage from the film. 预告片用了正片里两秒的画面。"},
+"circulate":{"w":"circulated","pos":"v.","c":"v","kind":"word","zh":"传播；流传","tip":"消息、视频、血液、货币都能 circulate。circulate a video 转发视频；rumours circulated 传言四起。名词 circulation（发行量、循环）。","ex":"The clip circulated on social media for a week. 那段视频在社交媒体上传了一周。"},
+"mock":{"w":"mock","pos":"v.","c":"v","kind":"word","zh":"嘲笑；嘲弄","tip":"mock sb for sth = 因某事嘲笑某人。作形容词时是“模拟的”：a mock exam 模拟考、mock interview 模拟面试——意思完全不同，看语境。","ex":"Readers mocked the claim, then checked the numbers. 读者先嘲笑这个说法，然后去核对数字。"},
+"fabricate":{"w":"fabricated","pos":"v.","c":"v","kind":"word","zh":"制造；伪造；编造","tip":"本义“制造（工业品）”，引申为“捏造（证据、故事、图像）”。fabrication (n.) = 捏造；fabric (n.) = 布料，来自同一词根。","ex":"The image was fabricated, not photographed. 那张图是生成的，不是拍出来的。"},
+"stability":{"w":"stability","pos":"n.","c":"n","kind":"word","zh":"稳定性","tip":"形容词 stable。文中指商业意义上的“可控、不出事”：不会塌房、不会超期、不会生病。注意它和“艺术水准的稳定”不是一回事。","ex":"Studios pay for stability more than for talent. 制片方买的是稳定，而不是才华。"},
+"hollowout":{"w":"hollowing out","pos":"phr.","c":"phr","kind":"word","zh":"掏空；空心化","tip":"hollow out sth = 把内部挖空，引申为一个行业“外壳还在、里子被抽走”。常与 industry / town / middle class 搭配。","ex":"Cheap production is hollowing out the middle of the industry. 低成本制作正在掏空这个行业的中间层。"},
+"presence":{"w":"presence","pos":"n.","c":"n","kind":"word","zh":"存在感；在场；气场","tip":"三义要分清：①在场（in the presence of sb）②存在感／气场（stage presence）③（国家、军队的）存在。文中取第②义。","ex":"She has real presence — you cannot look away when she is on screen. 她很有气场，出现在屏幕上你就挪不开眼。"},
+"biography":{"w":"biography","pos":"n.","c":"n","kind":"word","zh":"生平；传记；（此处）被共同经历过的历史","tip":"由 bio-（生命）+ -graphy（书写）构成。文中不是指“出版的自传”，而是指一个真人身上累积的、观众共同见证过的经历。","ex":"Part of a star's appeal is biography, not beauty. 明星魅力的一部分来自经历，而不是美貌。"},
+"absorb":{"w":"absorbed","pos":"v.","c":"v","kind":"word","zh":"吸收；吞并；承受","tip":"三义：①吸收液体、知识、冲击 ②吞并（a small firm was absorbed into a big one）③承担成本（absorb costs）。文中取第②义。","ex":"Small studios were absorbed into the platform one by one. 小工作室被平台一家家吞并。"},
+"catering":{"w":"catering","pos":"n.","c":"n","kind":"word","zh":"餐饮供应；供餐","tip":"剧组、会议、婚礼的供餐都叫 catering。动词 cater for sb = 为某人提供饮食，引申为“迎合”。这里用作价格标尺：一天的餐费。","ex":"Catering alone can cost more than the whole generated season. 仅一天的供餐就可能超过整季生成剧的成本。"},
+"costumer":{"w":"costumer","pos":"n.","c":"n","kind":"word","zh":"服装师","tip":"注意与 customer（顾客）只差一个字母。影视行业的 costumer / costume designer 负责角色服装，不是“卖衣服的人”。","ex":"The costumer rebuilt every uniform by hand. 服装师手工重做了每一套制服。"},
+"savings":{"w":"savings","pos":"n.","c":"n","kind":"word","zh":"节省下来的钱；积蓄","tip":"cost savings 成本节约；life savings 一生积蓄。作“积蓄”时通常用复数，谓语也用复数。","ex":"The savings went to the platform, not to the audience. 省下来的钱进了平台的口袋，而不是观众。"},
+"fashion":{"w":"fashion","pos":"n.","c":"n","kind":"word","zh":"（此处）一时风尚；潮流","tip":"a passing fashion = 一时的风尚（很快就会过去）。注意它和“时尚业”（fashion industry）、“方式”（in a similar fashion）的区别。","ex":"Is this a real change, or a passing fashion? 这是真正的变化，还是一时的风尚？"},
+"budget":{"w":"budget","pos":"n.","c":"n","kind":"word","zh":"预算；制作费","tip":"on a budget = 预算有限；a low-budget film 低成本片。文中说它“是一个预算”，意思是它目前的身份由成本定义。","ex":"The series is a budget, not yet a genre. 这部剧目前只是一个预算，还不是一个门类。"},
+"imitate":{"w":"imitate","pos":"v.","c":"v","kind":"word","zh":"模仿","tip":"imitate sb's voice / a style。中性词，但含“不是原物”的暗示。imitative (adj.)；不要与 intimate（亲密的）混淆。","ex":"A model can imitate a face; it cannot invent a person. 模型能模仿一张脸，却造不出一个人。"},
+"imitation":{"w":"imitation","pos":"n.","c":"n","kind":"word","zh":"模仿；仿制品","tip":"a cheap imitation 廉价仿品。名言：Imitation is the sincerest form of flattery（模仿是最真诚的奉承）。","ex":"Imitation can be perfect and still feel empty. 模仿可以做到完美，却仍然让人觉得空。"},
+"performance":{"w":"performance","pos":"n.","c":"n","kind":"word","zh":"表演；演出；表现","tip":"give a performance 演一场；a performance of Hamlet 一场《哈姆雷特》。也可指机器、公司、股票的“表现”，看语境。","ex":"Imitation copies a result; performance creates one. 模仿复制一个结果，表演创造出一个结果。"},
+"s1":{"w":"Long sentence 1","pos":"长难句","c":"phr","kind":"sent","zh":"真正改变的不是“图像可以被伪造”——电影伪造图像已经一百年了——而是伪造变得便宜、快速，而且没有剧组的人也能做。","tip":"What has changed 是主语从句；表语由 not A but B 两个 that 从句构成。破折号中间是插入语，补充“伪造图像并不新鲜”。阅读时先跳过插入语，主干立刻清楚：What has changed is not A but B。","ex":"考点：not…but… 的重点在 but 之后；插入语可以先删掉再读主干。"},
+"s2":{"w":"Long sentence 2","pos":"长难句","c":"phr","kind":"sent","zh":"一个由算法生成的演员不会忘词，不会因为年龄增长而不再适合某个角色，也不会卷入迫使平台下架该剧的丑闻。","tip":"三个动词 forget / age out of / appear in 共用前面的 does not，后两个省略了否定。age out of a role = 因年龄增长而不再适合某个角色（影视行业常用）。that forces a platform to pull the show 是定语从句修饰 scandal。","ex":"考点：否定词一次否定三个并列谓语；force sb to do sth；pull a show = 下架。"},
+"s3":{"w":"Long sentence 3","pos":"长难句","c":"phr","kind":"sent","zh":"生成的脸没有生平，而观众很快就能察觉到这种“空”。","tip":"Are quick to detect 是“be + 形容词 + to do”结构，表示“很容易／很快就能做某事”。the absence 用定冠词，是名词化的“缺席”，直接回指 no biography。","ex":"考点：be quick to do sth；抽象名词 absence 代替上文的否定内容。"},
+"s4":{"w":"Long sentence 4","pos":"长难句","c":"phr","kind":"sent","zh":"当一整季的成本还不到剧组一天的餐费时，最先失去工作的不是明星，而是他们下面的剧组人员：跟焦员、服装师、剪辑助理。","tip":"When 引导状语从句；主句是 the people are not stars but the crews；who lose work first 是定语从句。冒号后三项是对 crews 的举例列举，跟焦员（focus puller）负责保持画面焦点。","ex":"考点：not…but… 的对比 + 冒号列举；less than a day of catering 是价格对比的修辞。"},
+"s5":{"w":"Long sentence 5","pos":"长难句","c":"phr","kind":"sent","zh":"真正有意思的问题不是机器能不能模仿演员，而是谁来守住“模仿”与“表演”之间的界线——以及谁为此拿到报酬。","tip":"主干是 The question is not A but B，A 和 B 都是疑问词引导的表语从句：whether… / who…。whether 引导表语从句时不能用 if。破折号后的 and who is paid 与前面的 who 并列。","ex":"考点：表语从句并列；keep the difference between A and B；被动语态 is paid for it。"}
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var D = JSON.parse(document.getElementById('gloss-data').textContent);
+  var KEY = 'zhihu-aidrama-review-v1';
+  var state = new Set();
+  try{ (JSON.parse(localStorage.getItem(KEY)) || []).forEach(function(k){ if(D[k]) state.add(k); }); }catch(e){}
+
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(Array.from(state))); }catch(e){} }
+
+  var units = Array.prototype.slice.call(document.querySelectorAll('.w[data-k], .ls[data-k]'));
+  units.forEach(function(el){
+    var k = el.dataset.k;
+    if(!D[k]) return;
+    var isSent = el.classList.contains('ls');
+    var wrap = document.createElement('span');
+    wrap.className = isSent ? 'su' : 'u';
+    wrap.dataset.k = k;
+    if(state.has(k)) wrap.classList.add('marked');
+    var ck = document.createElement('input');
+    ck.type = 'checkbox';
+    ck.className = 'ck';
+    ck.dataset.k = k;
+    ck.checked = state.has(k);
+    ck.setAttribute('aria-label', 'mark ' + (D[k].w || k));
+    el.parentNode.insertBefore(wrap, el);
+    wrap.appendChild(ck);
+    wrap.appendChild(el);
+    if(isSent){
+      var tag = document.createElement('span');
+      tag.className = 'ltag';
+      tag.textContent = 'L' + k.replace('s','');
+      wrap.appendChild(tag);
+    }
+  });
+
+  var total = document.querySelectorAll('.ck').length;
+  var progbar = document.getElementById('progbar');
+  var progtxt = document.getElementById('progtxt');
+  function paintProgress(){
+    var n = state.size, pct = total ? Math.round(n / total * 100) : 0;
+    progbar.style.width = pct + '%';
+    progtxt.textContent = n + ' of ' + total + ' marked';
+  }
+
+  var pop = document.getElementById('pop');
+  var popw = document.getElementById('popw');
+  var poppos = document.getElementById('poppos');
+  var popzh = document.getElementById('popzh');
+  var poptip = document.getElementById('poptip');
+  var popex = document.getElementById('popex');
+
+  function hidePop(){ pop.hidden = true; }
+
+  function showPop(el){
+    var k = el.dataset.k, d = D[k];
+    if(!d) return;
+    popw.textContent = d.w || k;
+    poppos.textContent = d.pos;
+    popzh.textContent = d.zh;
+    poptip.textContent = d.tip;
+    popex.textContent = d.ex;
+    pop.hidden = false;
+    var r = el.getBoundingClientRect();
+    var pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var left = r.left, top = r.bottom + 9;
+    if(left + pw > window.innerWidth - 12) left = Math.max(12, window.innerWidth - pw - 12);
+    if(top + ph > window.innerHeight - 12) top = Math.max(12, r.top - ph - 9);
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+
+  document.addEventListener('click', function(e){
+    var word = e.target.closest('.w[data-k], .ls[data-k]');
+    if(word && !e.target.classList.contains('ck')){ e.preventDefault(); showPop(word); return; }
+    if(!e.target.closest('#pop')) hidePop();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.matches('.w[data-k], .ls[data-k]')){
+      e.preventDefault(); showPop(document.activeElement);
+    }
+    if(e.key === 'Escape') hidePop();
+  });
+
+  document.getElementById('popx').addEventListener('click', hidePop);
+  window.addEventListener('scroll', hidePop, {passive:true});
+  window.addEventListener('resize', hidePop);
+
+  document.addEventListener('change', function(e){
+    var ck = e.target;
+    if(!ck.classList || !ck.classList.contains('ck')) return;
+    var k = ck.dataset.k;
+    var wrap = ck.closest('.u, .su');
+    if(ck.checked){ state.add(k); if(wrap) wrap.classList.add('marked'); }
+    else { state.delete(k); if(wrap) wrap.classList.remove('marked'); }
+    save(); renderReview(); paintProgress();
+  });
+
+  var revTitle = document.getElementById('rev-title');
+  var revCount = document.getElementById('rev-count');
+  var revEmpty = document.getElementById('rev-empty');
+  var revWords = document.getElementById('rev-words');
+  var revSent = document.getElementById('rev-sent');
+  var revWordsList = document.getElementById('rev-words-list');
+  var revSentList = document.getElementById('rev-sent-list');
+
+  function makeItem(d){
+    var item = document.createElement('div');
+    item.className = 'ritem';
+    var head = document.createElement('div');
+    head.className = 'head';
+    var b = document.createElement('b');
+    b.textContent = d.w;
+    var pos = document.createElement('span');
+    pos.className = 'pos';
+    pos.textContent = d.pos;
+    head.appendChild(b); head.appendChild(pos);
+    var body = document.createElement('div');
+    body.className = 'body';
+    var zh = document.createElement('span');
+    zh.className = 'zh';
+    zh.textContent = d.zh;
+    var tip = document.createElement('span');
+    tip.textContent = d.tip;
+    var ex = document.createElement('span');
+    ex.className = 'ex';
+    ex.textContent = d.ex;
+    body.appendChild(zh); body.appendChild(tip); body.appendChild(ex);
+    item.appendChild(head); item.appendChild(body);
+    return item;
+  }
+
+  function renderReview(){
+    var keys = Array.from(state).filter(function(k){ return D[k]; });
+    var words = keys.filter(function(k){ return D[k].kind === 'word'; });
+    var sents = keys.filter(function(k){ return D[k].kind === 'sent'; });
+    revTitle.textContent = keys.length ? 'Your revision sheet' : 'Nothing marked yet';
+    revCount.textContent = words.length + (words.length === 1 ? ' word · ' : ' words · ') + sents.length + (sents.length === 1 ? ' sentence' : ' sentences');
+    revEmpty.hidden = keys.length > 0;
+    revWords.hidden = words.length === 0;
+    revSent.hidden = sents.length === 0;
+    revWordsList.innerHTML = '';
+    revSentList.innerHTML = '';
+    words.forEach(function(k){ revWordsList.appendChild(makeItem(D[k])); });
+    sents.forEach(function(k){ revSentList.appendChild(makeItem(D[k])); });
+  }
+
+  var tabs = document.querySelectorAll('.tabbtn');
+  var panels = { reading: document.getElementById('reading'), blog: document.getElementById('blog'), speaking: document.getElementById('speaking'), review: document.getElementById('review') };
+  function openTab(name, silent){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.t === name)); });
+    Object.keys(panels).forEach(function(p){ panels[p].setAttribute('data-open', String(p === name)); });
+    if(!silent) window.scrollTo({top: 0, behavior: 'smooth'});
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ openTab(t.dataset.t); }); });
+
+  document.getElementById('jumpreview').addEventListener('click', function(){ openTab('review'); });
+  document.getElementById('backread').addEventListener('click', function(){ openTab('reading'); });
+  document.getElementById('clearall').addEventListener('click', function(){
+    state.clear();
+    document.querySelectorAll('.ck').forEach(function(c){ c.checked = false; });
+    document.querySelectorAll('.u.marked, .su.marked').forEach(function(w){ w.classList.remove('marked'); });
+    save(); renderReview(); paintProgress();
+  });
+
+  var checkBtn = document.getElementById('checkans');
+  var resetBtn = document.getElementById('resetans');
+  var scoretxt = document.getElementById('scoretxt');
+
+  checkBtn.addEventListener('click', function(){
+    var right = 0;
+    document.querySelectorAll('.q').forEach(function(q){
+      var ans = q.dataset.ans;
+      var chosen = q.querySelector('input:checked');
+      q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('correct', 'wrong'); });
+      var fb = q.querySelector('.fb');
+      if(!chosen){ fb.classList.remove('show'); return; }
+      var correctOpt = q.querySelector('input[value="' + ans + '"]').closest('.opt');
+      correctOpt.classList.add('correct');
+      if(chosen.value !== ans){ chosen.closest('.opt').classList.add('wrong'); }
+      else { right++; }
+      fb.classList.add('show');
+    });
+    scoretxt.textContent = 'Score: ' + right + ' / 5';
+  });
+
+  resetBtn.addEventListener('click', function(){
+    document.querySelectorAll('.q input[type="radio"]').forEach(function(r){ r.checked = false; });
+    document.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('correct', 'wrong'); });
+    document.querySelectorAll('.fb').forEach(function(f){ f.classList.remove('show'); });
+    scoretxt.textContent = '';
+  });
+
+  renderReview();
+  paintProgress();
+  var h = location.hash.replace('#', '');
+  if(panels[h]) openTab(h, true);
+})();
+</script>
+</body>
+</html>

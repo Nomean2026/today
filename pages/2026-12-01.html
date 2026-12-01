@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Way Around — Daily Zhihu English 2026-11-18</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f2e9'/%3E%3Cpath d='M6 26 C12 12 20 8 27 7' stroke='%23a3275d' stroke-width='2.2' fill='none'/%3E%3Cpath d='M6 26 L27 7' stroke='%235c6b73' stroke-width='1.4' stroke-dasharray='2 3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Barlow+Condensed:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap">
+<style>
+:root{
+  --paper:#f2f0e6;
+  --paper-2:#e9e6d9;
+  --card:#fbfaf3;
+  --ink:#14232c;
+  --ink-soft:#4b5b64;
+  --ink-faint:#7f8c92;
+  --line:#c7c6b3;
+  --line-soft:rgba(199,198,179,.75);
+  --mag:#a3275d;
+  --mag-soft:rgba(163,39,93,.08);
+  --teal:#1d6b78;
+  --n:#1d4f7a;
+  --v:#a3275d;
+  --adj:#7d5c11;
+  --adv:#54497f;
+  --phr:#1d6b78;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Source Serif 4",Georgia,"Songti SC","Noto Serif SC",serif;
+  font-size:17px;line-height:1.72;color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(20,35,44,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(20,35,44,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:"Barlow Condensed","Noto Serif SC",sans-serif;font-weight:600;letter-spacing:.005em;margin:0}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* ---------- hero ---------- */
+.hero{padding:40px 0 30px;border-bottom:2px solid var(--ink)}
+.topline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-faint);letter-spacing:.06em}
+.kicker b{color:var(--mag);font-weight:500}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-faint);letter-spacing:.04em}
+.hero-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}
+h1{font-size:clamp(2.4rem,5.6vw,4.2rem);line-height:.94;font-weight:600;letter-spacing:-.01em}
+h1 span{display:block}
+h1 em{font-style:normal;color:var(--mag)}
+.dek{margin-top:18px;max-width:46ch;font-size:16.5px;color:var(--ink-soft);line-height:1.66}
+.zh-line{margin-top:20px;font-family:"Noto Serif SC",serif;font-size:14px;color:var(--ink-faint);border-left:3px solid var(--mag);padding-left:10px}
+
+/* ---------- chart ---------- */
+.chartcard{border:1px solid var(--ink);background:var(--card);padding:0}
+.chartcard .head{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:1px solid var(--ink);font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--ink-soft)}
+.chartcard .head i{font-style:normal;color:var(--mag)}
+.chartcard svg{display:block;width:100%;height:auto}
+.chartcard .foot{border-top:1px solid var(--line);padding:8px 10px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink-faint);line-height:1.5}
+
+.factors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:34px;border-top:2px solid var(--ink)}
+.factor{padding:12px 20px 0 0;border-right:1px solid var(--line)}
+.factor:last-child{border-right:0;padding-right:0}
+.factor h3{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--mag);font-weight:500}
+.factor p{margin:5px 0 0;font-size:15px;line-height:1.55;color:var(--ink-soft)}
+.factor p b{font-weight:600;color:var(--ink)}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:0;z-index:40;background:rgba(242,240,230,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabinner{max-width:1140px;margin:0 auto;padding:0 24px;display:flex;gap:2px;overflow-x:auto}
+.tabbtn{appearance:none;border:0;background:transparent;font-family:"Barlow Condensed",sans-serif;font-size:16px;letter-spacing:.02em;color:var(--ink-faint);padding:13px 14px 10px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
+.tabbtn:hover{color:var(--ink)}
+.tabbtn[aria-selected="true"]{color:var(--mag);border-bottom-color:var(--mag);font-weight:600}
+.tabbtn:focus-visible{outline:2px solid var(--mag);outline-offset:-4px}
+
+/* ---------- panels ---------- */
+.panel{display:none;padding:40px 0 20px}
+.panel[data-open="true"]{display:block}
+.panel-head{margin-bottom:24px}
+.panel-head h2{font-size:clamp(1.7rem,3.2vw,2.2rem);line-height:1.1}
+.panel-head p{margin:8px 0 0;font-size:15px;color:var(--ink-soft);max-width:64ch}
+
+/* ---------- reading ---------- */
+.lesson-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:30px;align-items:start}
+.paper{background:var(--card);border:1px solid var(--ink);padding:32px 36px 28px;position:relative}
+.paper::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--mag)}
+.article p{margin:0 0 1.1em;font-size:17.5px;line-height:1.78;text-align:left}
+.article .byline{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.03em;color:var(--ink-faint);border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:16px;line-height:1.6}
+.article p.lede::first-letter{float:left;font-family:"Barlow Condensed",sans-serif;font-size:3.4em;line-height:.8;padding:.06em .1em 0 0;color:var(--mag);font-weight:600}
+
+/* ---------- units ---------- */
+.u{display:inline;white-space:nowrap}
+.ck{appearance:none;-webkit-appearance:none;width:12px;height:12px;border:1px solid #a9a894;border-radius:1px;background:#fff;cursor:pointer;vertical-align:1.5px;margin:0 3px 0 0;padding:0;position:relative;flex:none;transition:background .12s,border-color .12s}
+.ck:hover{border-color:var(--mag)}
+.ck:checked{background:var(--mag);border-color:var(--mag)}
+.ck:checked::after{content:"";position:absolute;left:3.2px;top:.5px;width:3.4px;height:7.4px;border-right:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(40deg)}
+.ck:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+
+.w{cursor:pointer;border-bottom:1.5px solid transparent;padding-bottom:.5px;transition:background .12s;border-radius:1px}
+.w:hover{background:var(--mag-soft)}
+.w.n{color:var(--n);border-bottom-color:rgba(29,79,122,.4)}
+.w.v{color:var(--v);border-bottom-color:rgba(163,39,93,.4)}
+.w.adj{color:var(--adj);border-bottom-color:rgba(125,92,17,.45)}
+.w.adv{color:var(--adv);border-bottom-color:rgba(84,73,127,.4)}
+.w.phr{color:var(--phr);border-bottom-color:rgba(29,107,120,.4)}
+.w[role="button"]:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+
+.su{display:inline}
+.ls{background:linear-gradient(transparent 68%,rgba(29,107,120,.16) 68%,rgba(29,107,120,.16) 94%,transparent 94%);cursor:pointer;border-radius:1px}
+.ls:hover{background:rgba(29,107,120,.12)}
+.ltag{font-family:"IBM Plex Mono",monospace;font-size:9.5px;color:var(--teal);vertical-align:super;margin-left:2px}
+.su.marked .ls{background:rgba(29,107,120,.26)}
+.u.marked .w{background:rgba(163,39,93,.12)}
+
+/* ---------- rail ---------- */
+.rail{position:sticky;top:66px;display:flex;flex-direction:column;gap:14px}
+.rail-card{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--ink);padding:14px 15px 13px}
+.rail-card h3{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--mag);font-weight:500;margin-bottom:9px}
+.howto{list-style:none;margin:0;padding:0;counter-reset:step}
+.howto li{counter-increment:step;display:grid;grid-template-columns:15px 1fr;gap:7px;font-size:13px;line-height:1.5;color:var(--ink-soft);margin-bottom:8px}
+.howto li::before{content:counter(step);font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--mag)}
+.legend{display:grid;gap:6px}
+.legend div{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft)}
+.sw{width:18px;height:8px;flex:none;border-radius:1px}
+.sw.n{background:var(--n)}.sw.v{background:var(--v)}.sw.adj{background:var(--adj)}.sw.adv{background:var(--adv)}.sw.phr{background:var(--phr)}
+.prog{display:flex;flex-direction:column;gap:6px}
+.bar{height:3px;background:var(--paper-2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mag);transition:width .25s}
+.prog-txt{font-size:12px;color:var(--ink-soft);font-family:"IBM Plex Mono",monospace}
+.rail-btn{appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:"Barlow Condensed",sans-serif;font-size:14px;letter-spacing:.02em;padding:7px 12px;cursor:pointer;transition:background .15s,color .15s}
+.rail-btn:hover{background:var(--ink);color:var(--paper)}
+.rail-btn:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+
+/* ---------- popover ---------- */
+.pop{position:fixed;z-index:80;max-width:340px;background:var(--card);border:1px solid var(--ink);border-top:3px solid var(--mag);box-shadow:0 14px 36px rgba(20,35,44,.18);padding:13px 15px 14px;font-size:14px;line-height:1.6}
+.pop[hidden]{display:none}
+.pop-h{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;flex-wrap:wrap;padding-right:16px}
+.pop-h b{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:600;color:var(--ink)}
+.pos{font-size:10px;letter-spacing:.04em;padding:1px 5px;background:var(--paper-2);color:var(--ink-soft);font-family:"IBM Plex Mono",monospace}
+.pop-zh{font-family:"Noto Serif SC",serif;font-size:14.5px;color:var(--mag);margin-bottom:7px}
+.pop-tip{color:var(--ink-soft);margin-bottom:6px}
+.pop-ex{font-size:13.5px;color:var(--ink);border-top:1px dashed var(--line);padding-top:7px;font-style:italic}
+.pop-x{position:absolute;top:7px;right:9px;border:0;background:none;color:var(--ink-faint);cursor:pointer;font-size:16px;line-height:1;padding:2px}
+.pop-x:hover{color:var(--mag)}
+
+/* ---------- blocks ---------- */
+.block{margin-top:42px}
+.block-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:7px;margin-bottom:18px;flex-wrap:wrap}
+.block-head h2{font-size:1.45rem}
+.block-head span{font-size:12px;color:var(--ink-faint);font-family:"IBM Plex Mono",monospace}
+
+/* ---------- quiz ---------- */
+.q{background:var(--card);border:1px solid var(--line);padding:18px 22px 15px;margin-bottom:13px}
+.stem{display:flex;gap:10px;margin:0 0 11px;font-size:16.5px;line-height:1.6}
+.qn{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;color:var(--mag);flex:none;padding-top:4px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:6px 9px;margin:0 0 3px;cursor:pointer;border:1px solid transparent;transition:background .12s,border-color .12s}
+.opt:hover{background:var(--paper-2);border-color:var(--line)}
+.opt input{appearance:none;-webkit-appearance:none;width:12px;height:12px;border:1px solid #a9a894;border-radius:50%;margin:4px 0 0;flex:none;background:#fff;cursor:pointer;position:relative}
+.opt input:checked{border-color:var(--mag);background:var(--mag)}
+.opt input:checked::after{content:"";position:absolute;inset:3px;background:#fff;border-radius:50%}
+.opt input:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.opt span{font-size:15.5px;line-height:1.55}
+.opt.correct{background:rgba(29,107,120,.1);border-color:rgba(29,107,120,.45)}
+.opt.wrong{background:rgba(163,39,93,.08);border-color:rgba(163,39,93,.4)}
+.fb{display:none;margin-top:10px;padding:11px 13px;border-left:3px solid var(--teal);background:rgba(29,107,120,.07);font-size:14.5px;line-height:1.62}
+.fb.show{display:block}
+.fb b{font-family:"Barlow Condensed",sans-serif;font-size:16px;color:var(--ink)}
+.fb .cn{display:block;margin-top:5px;font-family:"Noto Serif SC",serif;font-size:13px;color:var(--ink-soft)}
+.checkrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.btn{appearance:none;border:1px solid var(--mag);background:var(--mag);color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:15.5px;letter-spacing:.02em;padding:9px 20px;cursor:pointer;transition:opacity .15s}
+.btn:hover{opacity:.87}
+.btn.ghost{background:transparent;color:var(--mag)}
+.btn.ghost:hover{background:var(--mag-soft);opacity:1}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.score{font-size:14px;color:var(--ink-soft);font-family:"IBM Plex Mono",monospace}
+
+/* ---------- tables ---------- */
+.tablecard{background:var(--card);border:1px solid var(--ink);overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:500;text-align:left;letter-spacing:.05em;color:var(--mag);padding:10px 13px;border-bottom:1px solid var(--ink);background:var(--paper-2)}
+tbody td{padding:9px 13px;border-bottom:1px solid var(--line-soft);font-size:14px;vertical-align:top;line-height:1.5;color:var(--ink-soft)}
+tbody td:first-child{font-family:"Barlow Condensed",sans-serif;font-size:15.5px;font-weight:600;color:var(--ink)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(233,230,217,.6)}
+
+/* ---------- long sentences ---------- */
+.ls-card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal);padding:18px 22px;margin-bottom:13px}
+.ls-card .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.04em;color:var(--teal);display:block;margin-bottom:7px}
+.ls-card .src{font-size:16px;line-height:1.66;margin-bottom:12px;color:var(--ink)}
+.ls-card dl{margin:0;display:grid;gap:8px}
+.ls-card dt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink-faint)}
+.ls-card dd{margin:1px 0 0;font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
+.ls-card dd.trans{font-family:"Noto Serif SC",serif;color:var(--ink)}
+
+/* ---------- blog ---------- */
+.blog{background:var(--card);border:1px solid var(--ink);border-top:4px solid var(--mag);padding:40px 44px;max-width:770px;margin:0 auto}
+.blog h1{font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.06;margin-bottom:6px}
+.blog .byline{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-faint);margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:11px;letter-spacing:.03em}
+.blog h2{font-size:1.35rem;margin:26px 0 8px;color:var(--ink);border-left:3px solid var(--mag);padding-left:11px;line-height:1.15}
+.blog p{font-size:16.5px;line-height:1.8;margin:0 0 1em}
+.blog p b{font-weight:600;color:var(--mag)}
+.blog blockquote{margin:22px 0;padding:12px 0 12px 18px;border-left:3px solid var(--teal);font-style:italic;font-size:17px;color:var(--ink-soft)}
+.blog .wordlist{margin-top:28px;padding-top:15px;border-top:1px solid var(--line)}
+.blog .wordlist h2{font-size:1.05rem;margin:0 0 9px;border:0;padding:0}
+.blog .wordlist p{font-size:14.5px;line-height:1.7;margin:0 0 6px;color:var(--ink-soft)}
+
+/* ---------- speaking ---------- */
+.speak-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.qa{background:var(--card);border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.qa .set{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.05em;color:var(--ink-faint)}
+.qa .q{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:600;border:0;background:none;padding:0;margin:0;line-height:1.35;display:block}
+.qa .hint{font-size:12.5px;color:var(--ink-faint);margin:0}
+.qa .ans{font-size:15px;line-height:1.65;background:var(--paper);padding:10px 12px;margin:0;color:var(--ink-soft);border-left:2px solid var(--teal)}
+.qa .ans b{font-weight:600;color:var(--ink)}
+.qa .keys{font-size:13px;color:var(--ink-faint);margin:0;border-top:1px dashed var(--line);padding-top:7px}
+.qa .keys i{font-style:normal;color:var(--mag)}
+
+.dialogue{background:var(--card);border:1px solid var(--line);padding:22px 25px;margin-top:18px}
+.dialogue h3{font-size:1.3rem;margin-bottom:10px}
+.line{display:grid;grid-template-columns:54px 1fr;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:15.5px;line-height:1.6}
+.line:last-child{border-bottom:0}
+.line b{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--mag);font-weight:500}
+.line .cn{display:block;font-family:"Noto Serif SC",serif;font-size:12.5px;color:var(--ink-faint);margin-top:2px}
+
+.phrasebank{margin-top:18px;background:var(--card);border:1px solid var(--line);padding:19px 22px}
+.phrasebank h3{font-size:1.3rem;margin-bottom:10px}
+.phr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}
+.phr-item{font-size:14px;line-height:1.55;padding-bottom:6px;border-bottom:1px dashed var(--line-soft);color:var(--ink-soft)}
+.phr-item b{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500;color:var(--ink)}
+.phr-item span{font-family:"Noto Serif SC",serif;font-size:12.5px;color:var(--ink-faint);margin-left:6px}
+
+/* ---------- review ---------- */
+.review{background:var(--card);border:1px solid var(--ink);padding:28px 32px}
+.review-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.review-top h2{font-size:1.55rem}
+.review-top .cnt{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-faint)}
+.empty{font-size:15px;color:var(--ink-faint);line-height:1.7;padding:18px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);text-align:center}
+.rgroup{margin-top:18px}
+.rgroup h3{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em;color:var(--mag);margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.rgroup h3 em{font-style:normal;font-size:10.5px;color:var(--ink-faint)}
+.ritem{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:18px;padding:12px 0;border-top:1px solid var(--line-soft)}
+.ritem .head{display:flex;flex-direction:column;gap:3px}
+.ritem .head b{font-family:"Barlow Condensed",sans-serif;font-size:17px;color:var(--ink)}
+.ritem .head .pos{display:inline-block;align-self:flex-start}
+.ritem .body{font-size:14.5px;line-height:1.62;color:var(--ink-soft)}
+.ritem .body .zh{font-family:"Noto Serif SC",serif;color:var(--mag);display:block;margin-bottom:3px}
+.ritem .body .ex{display:block;margin-top:4px;font-style:italic;color:var(--ink)}
+
+footer{margin-top:56px;padding:22px 0 42px;border-top:2px solid var(--ink);font-size:12px;color:var(--ink-faint);line-height:1.8;font-family:"IBM Plex Mono",monospace}
+footer b{color:var(--ink-soft)}
+
+@media (max-width:980px){
+  .lesson-grid{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static;flex-direction:row;flex-wrap:wrap}
+  .rail-card{flex:1 1 200px}
+  .hero-main{grid-template-columns:minmax(0,1fr)}
+  .chartcard{max-width:360px}
+  .factors{grid-template-columns:minmax(0,1fr)}
+  .factor{border-right:0;border-bottom:1px solid var(--line);padding:11px 0}
+  .factor:last-child{border-bottom:0}
+  .paper{padding:24px 19px}
+  .speak-grid,.phr-grid{grid-template-columns:minmax(0,1fr)}
+  .blog{padding:26px 20px}
+  .review{padding:20px 17px}
+  .ritem{grid-template-columns:minmax(0,1fr);gap:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  body{background:#fff;background-image:none}
+  .tabs,.rail,.checkrow,.pop,footer,.chartcard{display:none!important}
+  .panel{display:block!important;page-break-before:always}
+  .paper,.q,.blog,.review,.qa,.tablecard,.ls-card{border-color:#777}
+  .w.n,.w.v,.w.adj,.w.adv,.w.phr{color:#111!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topline">
+      <div class="kicker">DAILY ZHIHU ENGLISH / 知 乎 热 榜 · 英 语 精 读</div>
+      <div class="meta">2026-11-18 · WED · TOPIC 09 · CET-6</div>
+    </div>
+    <div class="hero-main">
+      <div>
+        <h1><span>The Long</span><span><em>Way</em> Around</span></h1>
+        <p class="dek">Flights to Lhasa curve away from the straight line between two cities. The plateau is not forbidden airspace. The reason is the arithmetic of what happens when the normal case breaks at 10,000 metres.</p>
+        <p class="zh-line">今日知乎热榜：为什么飞机不能飞过西藏？</p>
+      </div>
+      <div class="chartcard" aria-hidden="true">
+        <div class="head"><span>ROUTE PLAN / CTU–LXA</span><i>PLATEAU</i></div>
+        <svg viewBox="0 0 300 260" role="img">
+          <rect x="0" y="0" width="300" height="260" fill="#fbfaf3"/>
+          <g stroke="#e3e0d0" stroke-width="1">
+            <path d="M0 60h300M0 120h300M0 180h300M0 240h300"/>
+            <path d="M60 0v260M120 0v260M180 0v260M240 0v260"/>
+          </g>
+          <g fill="none" stroke="#c7c6b3" stroke-width="1">
+            <ellipse cx="150" cy="120" rx="118" ry="72"/>
+            <ellipse cx="150" cy="120" rx="92" ry="55"/>
+            <ellipse cx="150" cy="120" rx="66" ry="38"/>
+            <ellipse cx="152" cy="122" rx="40" ry="22"/>
+          </g>
+          <text x="150" y="124" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="#7f8c92">4,500 m AVG</text>
+          <path d="M42 214 L258 46" stroke="#5c6b73" stroke-width="1.1" stroke-dasharray="4 4"/>
+          <text x="86" y="118" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#7f8c92" transform="rotate(-39 86 118)">GREAT CIRCLE</text>
+          <path d="M42 214 C 96 236 190 214 258 46" stroke="#a3275d" stroke-width="2.4" fill="none"/>
+          <text x="150" y="242" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#a3275d">FLOWN TRACK</text>
+          <circle cx="42" cy="214" r="3.5" fill="#14232c"/>
+          <circle cx="258" cy="46" r="3.5" fill="#a3275d"/>
+          <text x="42" y="228" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#14232c">CTU</text>
+          <text x="258" y="38" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#14232c">LXA</text>
+          <g transform="translate(196 172) rotate(-46)">
+            <path d="M0 0 l-7 3 0-2 7-1.6z" fill="#a3275d"/>
+            <path d="M0 0 l-2.4-4.6 2 0 3 4.6z" fill="#a3275d"/>
+          </g>
+        </svg>
+        <div class="foot">Dashed: straight-line track. Solid: one aircraft's actual flown track. Terrain contours are schematic.</div>
+      </div>
+    </div>
+    <div class="factors">
+      <div class="factor"><h3>OXYGEN</h3><p>15–20 min of emergency supply, and <b>no reachable</b> breathable altitude.</p></div>
+      <div class="factor"><h3>ALTERNATES</h3><p>A <b>sparse</b> ring of high-altitude airports, far from the middle.</p></div>
+      <div class="factor"><h3>THRUST</h3><p>Up to <b>30–40%</b> lost in thin air, before any failure.</p></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Lesson parts">
+  <div class="tabinner" role="tablist">
+    <button class="tabbtn" role="tab" aria-selected="true" data-t="reading">Reading · CET-6</button>
+    <button class="tabbtn" role="tab" aria-selected="false" data-t="blog">Blog · 5-min read</button>
+    <button class="tabbtn" role="tab" aria-selected="false" data-t="speaking">Speaking · Beginner</button>
+    <button class="tabbtn" role="tab" aria-selected="false" data-t="review">My Review</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ===== PART: READING ===== -->
+<section class="panel" id="reading" data-open="true" role="tabpanel">
+  <div class="panel-head">
+    <h2>Reading: safety is not one rule, it is a stack of margins</h2>
+    <p>Read once for meaning. Then tick the box in front of any word or sentence you are unsure about — it is collected, with a full explanation, in <b>My Review</b> at the end. Click a coloured word to see its meaning immediately.</p>
+  </div>
+
+  <div class="lesson-grid">
+    <article class="paper article" id="article">
+      <p class="byline">PASSAGE · CET-6 · ABOUT 375 WORDS · SOURCE TOPIC: WHY AIRCRAFT DO NOT FLY OVER TIBET</p>
+
+<p class="lede">Map a Chengdu–Lhasa flight and the shape is unmistakable: it does not follow the straight line but swings out in a wide <span class="w n" data-k="arc">arc</span>, adding distance and fuel. The curve is often read as proof that the region is closed to aviation. It is not.</p>
+
+<p><span class="w n" data-k="altitude">Altitude</span> is not the obstacle: airliners <span class="w adv" data-k="routinely">routinely</span> <span class="w v" data-k="cruise">cruise</span> near 10,000 metres, above the summits. The difficulty is the <span class="w n" data-k="expanse">expanse</span> below. The <span class="w n" data-k="plateau">plateau</span> is a slab of land averaging 4,500 metres, large parts above 5,000, so the ground stays close for an hour, with little <span class="w n" data-k="margin">margin</span>.</p>
+
+<p>The first break is a loss of cabin pressure. <span class="ls" data-k="s2">At cruise altitude a sudden loss of cabin <span class="w n" data-k="pressure">pressure</span> leaves the crew roughly fifteen to twenty minutes of oxygen — long enough to <span class="w v" data-k="descend">descend</span> to about 3,000 metres over flat ground, and nowhere near enough over <span class="w n" data-k="terrain">terrain</span> that is itself 4,500 metres high.</span> There is no breathable air below to reach. A high-altitude C919 reportedly carries an hour of oxygen for this case; ordinary airliners are not built to that <span class="w n" data-k="specification">specification</span>.</p>
+
+<p>The second problem is where to land. <span class="w n" data-k="diversion">Diversion</span> airports are <span class="w adj" data-k="sparse">sparse</span>: about twenty-five high-altitude fields serve the region, and more cannot simply be built, because thin air lengthens landing <span class="w n" data-k="run">runs</span> and limits which aircraft may use them. The third is the air. <span class="ls" data-k="s3">Because <span class="w n" data-k="thrust">thrust</span> falls by as much as 30 to 40 per cent in air that thin, a single engine failure leaves a crew with far less <span class="w n" data-k="reserve">reserve</span> than the same failure would leave over a plain.</span> Lift falls with <span class="w n" data-k="density">density</span> too.</p>
+
+<p>Then there is <span class="w n" data-k="turbulence">turbulence</span>. Wind crossing broken ground is lifted and twisted, and clear-air turbulence — invisible to radar — is reportedly common near the <span class="w phr" data-k="jetstream">jet stream</span>. <span class="w v" data-k="forecast">Forecasting</span> it relies on reports from aircraft ahead, and few flights means few reports. <span class="ls" data-k="s4">What the wartime <span class="w n" data-k="hump">Hump</span> route left behind was not a legend but a scatter of <span class="w n" data-k="wreckage">wreckage</span> in the valleys below — aluminium that, in clear weather, pilots sometimes used to find their way.</span></p>
+
+<p>Each factor is survivable alone. <span class="ls" data-k="s1">The detour is not evidence that the plateau cannot be crossed; it is evidence that the price of crossing it badly is higher than airlines are willing to pay.</span> Airlines therefore trade fuel for <span class="w n" data-k="redundancy">redundancy</span> — a second engine, a second airport, a plan — and leave the straight line to aircraft <span class="w v" data-k="certify">certified</span> for that environment.</p>
+
+<p style="font-size:11.5px;color:#7f8c92;margin-top:24px;padding-top:11px;border-top:1px solid #c7c6b3;font-family:'IBM Plex Mono',monospace">WORDS: 375 · LEVEL: CET-6 · TOPIC 09</p>
+
+    </article>
+
+    <aside class="rail">
+      <div class="rail-card">
+        <h3>HOW TO USE</h3>
+        <ol class="howto">
+          <li>Tick a box in front of any word or sentence you do not fully know.</li>
+          <li>Click the coloured word itself for its Chinese meaning and an example.</li>
+          <li>Marked items collect in <b>My Review</b>.</li>
+        </ol>
+      </div>
+      <div class="rail-card">
+        <h3>COLOUR KEY</h3>
+        <div class="legend">
+          <div><i class="sw n"></i>noun (n.)</div>
+          <div><i class="sw v"></i>verb (v.)</div>
+          <div><i class="sw adj"></i>adjective (adj.)</div>
+          <div><i class="sw adv"></i>adverb (adv.)</div>
+          <div><i class="sw phr"></i>phrase / long sentence</div>
+        </div>
+      </div>
+      <div class="rail-card">
+        <h3>MARKED</h3>
+        <div class="prog">
+          <div class="bar"><i id="progbar"></i></div>
+          <div class="prog-txt"><span id="progtxt">0 items</span></div>
+        </div>
+        <button class="rail-btn" id="jumpreview" style="margin-top:11px;width:100%">Go to review →</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="block" id="questions">
+    <div class="block-head"><h2>Reading comprehension</h2><span>5 QUESTIONS · ONE ANSWER EACH</span></div>
+    <div id="qlist"><div class="q" data-q="q1" data-ans="B">
+  <p class="stem"><span class="qn">Q1</span><span>Which statement best captures the author's main argument?</span></p>
+  <label class="opt"><input type="radio" name="q1" value="A"><span>A. The plateau is legally closed to commercial aircraft.</span></label>
+  <label class="opt"><input type="radio" name="q1" value="B"><span>B. The detour exists because the consequences of a failure at altitude are unusually hard to manage there.</span></label>
+  <label class="opt"><input type="radio" name="q1" value="C"><span>C. Aircraft are physically unable to fly above 10,000 metres.</span></label>
+  <label class="opt"><input type="radio" name="q1" value="D"><span>D. Airlines avoid the region mainly because passenger numbers are low.</span></label>
+  <div class="fb"><b>B is correct.</b> The passage opens by rejecting the no-fly-zone reading, grants that altitude is not the obstacle, and then spends five paragraphs on what happens when something breaks. Economics appears, but as a secondary layer.<span class="cn">全文思路：先否掉“禁飞区”“高度不够”两个误解，再用失压、备降、推力、湍流逐一说明“出事之后很难处置”，结论落在安全余量上。</span></div>
+</div>
+
+<div class="q" data-q="q2" data-ans="C">
+  <p class="stem"><span class="qn">Q2</span><span>Why is fifteen to twenty minutes of emergency oxygen a serious problem over the plateau?</span></p>
+  <label class="opt"><input type="radio" name="q2" value="A"><span>A. Because oxygen masks are not installed on most aircraft.</span></label>
+  <label class="opt"><input type="radio" name="q2" value="B"><span>B. Because the crew cannot put on masks quickly enough.</span></label>
+  <label class="opt"><input type="radio" name="q2" value="C"><span>C. Because the time is calculated for a descent to 3,000 metres, and the ground below is already higher than that.</span></label>
+  <label class="opt"><input type="radio" name="q2" value="D"><span>D. Because cold air reduces the flow of oxygen through the masks.</span></label>
+  <div class="fb"><b>C is correct.</b> The passage spells out the arithmetic: the supply is enough to reach 3,000 m over flat ground, and “nowhere near enough” over terrain that is itself 4,500 m.<span class="cn">关键在“够下降到哪里”：氧气时限是按下降到 3000 米算的，但高原地面本身就 4500 米，所以无处可降。</span></div>
+</div>
+
+<div class="q" data-q="q3" data-ans="B">
+  <p class="stem"><span class="qn">Q3</span><span>What does the paragraph on thrust imply about an engine failure over the plateau?</span></p>
+  <label class="opt"><input type="radio" name="q3" value="A"><span>A. It is impossible to recover from.</span></label>
+  <label class="opt"><input type="radio" name="q3" value="B"><span>B. The remaining performance margin is much smaller than over flat land.</span></label>
+  <label class="opt"><input type="radio" name="q3" value="C"><span>C. It happens more often there than elsewhere.</span></label>
+  <label class="opt"><input type="radio" name="q3" value="D"><span>D. It has no effect because cruise thrust is rarely at maximum.</span></label>
+  <div class="fb"><b>B is correct.</b> “Far less reserve than the same failure would leave over a plain” is a statement about margin, not about impossibility. A turns a reduced margin into an absolute; C and D contradict the text.<span class="cn">原文说的是“余量远小于平原”，是程度问题；A 把它绝对化了，C、D 与原文相反。</span></div>
+</div>
+
+<div class="q" data-q="q4" data-ans="A">
+  <p class="stem"><span class="qn">Q4</span><span>The reference to the wartime Hump route mainly serves to ______.</span></p>
+  <label class="opt"><input type="radio" name="q4" value="A"><span>A. show that crossing the region has historically carried a heavy price, which explains present caution</span></label>
+  <label class="opt"><input type="radio" name="q4" value="B"><span>B. prove that the plateau was once easier to cross than it is now</span></label>
+  <label class="opt"><input type="radio" name="q4" value="C"><span>C. argue that wartime aviation was careless about safety</span></label>
+  <label class="opt"><input type="radio" name="q4" value="D"><span>D. suggest that wreckage is still a hazard to navigation</span></label>
+  <div class="fb"><b>A is correct.</b> The wreckage detail is there to make the price concrete: planes could cross, and many did not arrive. It supports the modern practice rather than contradicting it.<span class="cn">驼峰航线的残骸是把“代价”写得具体：能飞过去，但很多没飞过去。它的作用是解释今天的谨慎，而不是说现在更容易。</span></div>
+</div>
+
+<div class="q" data-q="q5" data-ans="D">
+  <p class="stem"><span class="qn">Q5</span><span>Which statement would the author most likely agree with?</span></p>
+  <label class="opt"><input type="radio" name="q5" value="A"><span>A. If a route is physically possible, airlines should use it.</span></label>
+  <label class="opt"><input type="radio" name="q5" value="B"><span>B. Safety rules exist mainly to protect airlines from lawsuits.</span></label>
+  <label class="opt"><input type="radio" name="q5" value="C"><span>C. High-altitude flying is safe only for military aircraft.</span></label>
+  <label class="opt"><input type="radio" name="q5" value="D"><span>D. A route can be flyable and still be avoided, because feasibility is not the only criterion.</span></label>
+  <div class="fb"><b>D is correct.</b> The closing line separates “can be crossed” from “crossed safely”: the standard is not whether the aircraft can do it, but how many options remain if it goes wrong.<span class="cn">结尾把“飞得过去”与“安全地飞过去”分开：判断标准不是能不能，而是出问题时手里还剩几张牌。</span></div>
+</div></div>
+    <div class="checkrow">
+      <button class="btn" id="checkans">Check my answers</button>
+      <button class="btn ghost" id="resetans">Reset</button>
+      <span class="score" id="scoretxt"></span>
+    </div>
+  </div>
+
+  <div class="block" id="vocab-summary">
+    <div class="block-head"><h2>Vocabulary summary</h2><span>24 KEY WORDS FROM THE PASSAGE</span></div>
+    <div class="tablecard">
+      <table>
+        <colgroup><col style="width:20%"><col style="width:9%"><col style="width:21%"><col style="width:50%"></colgroup>
+        <thead><tr><th>WORD</th><th>PART</th><th>MEANING</th><th>COLLOCATION / NOTE</th></tr></thead>
+        <tbody>
+          <tr><td>arc</td><td>n.</td><td>弧线；弧形</td><td>swing out in a wide arc 划出一道大弧线；arc of a circle 圆弧</td></tr>
+          <tr><td>altitude</td><td>n.</td><td>海拔；高度</td><td>at an altitude of 10,000 m；high-altitude 高海拔的（注意是 altitude 不是 attitude 态度）</td></tr>
+          <tr><td>expanse</td><td>n.</td><td>广阔区域；一片</td><td>a vast expanse of land 一大片陆地；expanse of water 水域</td></tr>
+          <tr><td>plateau</td><td>n.</td><td>高原</td><td>the Tibetan Plateau 青藏高原；reach a plateau（增长）进入平台期</td></tr>
+          <tr><td>routinely</td><td>adv.</td><td>例行地；通常地</td><td>routine (n./adj.)；routinely fly at… 经常飞在……高度</td></tr>
+          <tr><td>cruise</td><td>v./n.</td><td>巡航；以巡航速度飞行</td><td>cruise at 10,000 m；cruising altitude 巡航高度</td></tr>
+          <tr><td>pressure</td><td>n.</td><td>压力；（此处）气压</td><td>cabin pressure 客舱压力；lose pressure 失压；under pressure 承受压力</td></tr>
+          <tr><td>descend</td><td>v.</td><td>下降；下降至</td><td>descend to 3,000 m；反义 climb / ascend；名词 descent</td></tr>
+          <tr><td>terrain</td><td>n.</td><td>地形；地势</td><td>broken terrain 起伏地形；mountainous terrain 山地</td></tr>
+          <tr><td>specification</td><td>n.</td><td>规格；设计标准</td><td>build sth to a specification 按某标准制造；spec (n.) 口语“参数”</td></tr>
+          <tr><td>diversion</td><td>n.</td><td>备降；改航</td><td>diversion airport 备降机场；divert (v.) to… 改飞到……</td></tr>
+          <tr><td>sparse</td><td>adj.</td><td>稀少的；稀疏的</td><td>sparse population 人口稀少；sparsely populated 人烟稀少的</td></tr>
+          <tr><td>run</td><td>n.</td><td>（此处）跑道长度；滑跑</td><td>landing run 着陆滑跑距离；runway 跑道（不是同一个词）</td></tr>
+          <tr><td>thrust</td><td>n.</td><td>推力</td><td>engine thrust 发动机推力；thrust reverser 反推装置</td></tr>
+          <tr><td>reserve</td><td>n.</td><td>余量；储备</td><td>fuel reserve 燃油储备；performance reserve 性能余量</td></tr>
+          <tr><td>density</td><td>n.</td><td>密度</td><td>air density 空气密度；dense (adj.) 稠密的</td></tr>
+          <tr><td>turbulence</td><td>n.</td><td>湍流；颠簸</td><td>clear-air turbulence 晴空湍流；severe turbulence 严重颠簸</td></tr>
+          <tr><td>jet stream</td><td>phr.</td><td>高空急流</td><td>near the jet stream 靠近高空急流；jet 喷气、喷射</td></tr>
+          <tr><td>forecast</td><td>v./n.</td><td>预报；预测</td><td>过去式 forecast（不变）或 forecasted；weather forecast 天气预报</td></tr>
+          <tr><td>Hump</td><td>n.</td><td>“驼峰”（航线专名）</td><td>the Hump route 驼峰航线；hump 本义“隆起、驼峰”</td></tr>
+          <tr><td>wreckage</td><td>n.</td><td>残骸</td><td>不可数：a piece of wreckage；aircraft wreckage 飞机残骸</td></tr>
+          <tr><td>redundancy</td><td>n.</td><td>冗余；备份</td><td>redundant (adj.) 多余的／有备份的；engine redundancy 发动机冗余</td></tr>
+          <tr><td>certify</td><td>v.</td><td>认证；颁发合格证</td><td>be certified for high-altitude operations 取得高原运行认证；certification (n.)</td></tr>
+          <tr><td>margin</td><td>n.</td><td>余量；余地</td><td>a margin of safety 安全余量；by a narrow margin 以微弱差距</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="block" id="longsent-summary">
+    <div class="block-head"><h2>Long sentence summary</h2><span>4 SENTENCES WORTH READING TWICE</span></div>
+    <div>
+      <div class="ls-card">
+        <span class="tag">L1 · not…that… 与比较结构</span>
+        <p class="src">The detour is not evidence that the plateau cannot be crossed; it is evidence that the price of crossing it badly is higher than airlines are willing to pay.</p>
+        <dl>
+          <dt>STRUCTURE</dt>
+          <dd>两个分号并列的分句，结构完全对称：is not evidence that… / is evidence that…。第一个 that 从句是同位语从句，说明 evidence 的内容；第二个 that 从句里还有 higher than 的比较结构。</dd>
+          <dt>GRAMMAR POINT</dt>
+          <dd>先否定一个错误理解（不能飞越），再给出真正结论（代价太高）。阅读时盯住分号后的第二句，那里才是作者的主张。cross it badly = 以糟糕的方式飞越，暗指“出问题时处置不当”。</dd>
+          <dt>TRANSLATION</dt>
+          <dd class="trans">绕飞并不能证明高原无法飞越；它证明的是：一旦飞越出了差错，代价高于航空公司愿意支付的水平。</dd>
+        </dl>
+      </div>
+
+      <div class="ls-card">
+        <span class="tag">L2 · 破折号并列补语 + 定语从句</span>
+        <p class="src">At cruise altitude a sudden loss of cabin pressure leaves the crew roughly fifteen to twenty minutes of oxygen — long enough to descend to about 3,000 metres over flat ground, and nowhere near enough over terrain that is itself 4,500 metres high.</p>
+        <dl>
+          <dt>STRUCTURE</dt>
+          <dd>主干：a loss leaves the crew fifteen to twenty minutes of oxygen（leave sb sth 双宾语）。破折号后是两个形容词短语并列作补语：long enough to… / nowhere near enough over…，最后一个 that 从句修饰 terrain。</dd>
+          <dt>GRAMMAR POINT</dt>
+          <dd>leave sb sth = 给某人留下某物。nowhere near enough = 远远不够，是比 not enough 更重的说法。over flat ground 与 over terrain 形成对照，正是全句的论点。</dd>
+          <dt>TRANSLATION</dt>
+          <dd class="trans">在巡航高度，客舱一旦突然失压，机组大约只剩十五到二十分钟的氧气——在平原上空足够下降到 3000 米，而在地面本身就有 4500 米高的高原地形上空，则远远不够。</dd>
+        </dl>
+      </div>
+
+      <div class="ls-card">
+        <span class="tag">L3 · because 状语从句 + 比较从句</span>
+        <p class="src">Because thrust falls by as much as 30 to 40 per cent in air that thin, a single engine failure leaves a crew with far less reserve than the same failure would leave over a plain.</p>
+        <dl>
+          <dt>STRUCTURE</dt>
+          <dd>Because 引导原因状语从句，其中 that thin 是定语从句修饰 air（thin 作表语）。主句是 a single engine failure leaves a crew with far less reserve，than 引导比较从句，与 over a plain 对照。</dd>
+          <dt>GRAMMAR POINT</dt>
+          <dd>by as much as 30 to 40 per cent 表示“降幅高达 30–40%”，as much as 用来强调幅度之大。比较句里 would leave 用虚拟语气，表示“若发生在平原上会是另一种情形”。</dd>
+          <dt>TRANSLATION</dt>
+          <dd class="trans">由于在如此稀薄的空气中推力会下降多达 30% 至 40%，一次单发失效留给机组的余量，远少于同样的失效发生在平原上空时。</dd>
+        </dl>
+      </div>
+
+      <div class="ls-card">
+        <span class="tag">L4 · 主语从句 + not…but… + 定语从句</span>
+        <p class="src">What the wartime Hump route left behind was not a legend but a scatter of wreckage in the valleys below — aluminium that, in clear weather, pilots sometimes used to find their way.</p>
+        <dl>
+          <dt>STRUCTURE</dt>
+          <dd>What the Hump route left behind 是主语从句；was not A but B 构成对比；破折号后 aluminium 是对 wreckage 的同位解释，that… 是定语从句修饰 aluminium，其中 in clear weather 是插入状语。</dd>
+          <dt>GRAMMAR POINT</dt>
+          <dd>left behind 是 leave 的过去式 + behind（留下）。used to find their way 中 used to 是“过去常常”，不是“习惯于”。</dd>
+          <dt>TRANSLATION</dt>
+          <dd class="trans">战时驼峰航线留下的不是一段传说，而是下方山谷里散落的残骸——那些铝片在天气晴朗时，曾被飞行员当作辨别方向的参照。</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- == PART: BLOG == -->
+<section class="panel" id="blog" role="tabpanel">
+  <div class="panel-head" style="max-width:770px;margin:0 auto 26px">
+    <h2>A five-minute read, in plain English</h2>
+    <p>Same idea as the passage, told as a story. Short sentences, ordinary grammar. Read it once without stopping, then once with a pencil.</p>
+  </div>
+
+  <article class="blog">
+    <h1>Why Your Flight to Lhasa Never Goes Straight</h1>
+    <p class="byline">DAILY ZHIHU ENGLISH · TOPIC 09 · 18 NOVEMBER 2026 · ABOUT 5 MINUTES</p>
+
+    <h2>First, look at the map</h2>
+    <p>Open a flight-tracking app and follow a plane from Chengdu to Lhasa. The two cities sit on a map like two dots. A ruler would join them with a straight line. The plane does not do that. It curves away, sometimes far to the north, sometimes to the south, and the little line on the screen looks like someone drawing badly.</p>
+    <p>That curve costs money. More kilometres means more fuel, a longer crew day, and a slower aircraft turnaround. Airlines do not do this because they like scenery. So something must be wrong with the straight line.</p>
+
+    <h2>“High” is not the problem</h2>
+    <p>The first explanation people give is height. Everest is 8,848 metres. Airliners cruise at around 10,000. So the aircraft can clear it, right? Yes — and that is exactly why “the mountain is too tall” is not a real answer.</p>
+    <p>The real shape of the problem is that the plateau is not a peak. It is a wide, flat, very high table: 4,500 metres on average, with big pieces above 5,000. A plane crossing it spends more than an hour with the ground uncomfortably close underneath.</p>
+
+    <h2>The oxygen maths</h2>
+    <p>Now imagine something small goes wrong: a seal fails, the cabin loses pressure, masks drop. The crew has roughly fifteen to twenty minutes of oxygen. That is not a random number. It is the time needed to descend to about 3,000 metres, where the air is thick enough to breathe.</p>
+    <p>Over a plain, fine. Push the nose down and you are there in a few minutes. Over the plateau, you push the nose down and the ground arrives first. There is no 3,000-metre air to reach, because the land below is already higher than the target.</p>
+    <p>This is why a high-altitude version of the C919 was reported to carry sixty minutes of emergency oxygen instead of the usual fifteen. It is the same aircraft problem, solved with a bigger tank.</p>
+
+    <h2>Where would we land?</h2>
+    <p>Second question: if the engine quits, where do you go? Over flat country, there is usually an airport within reach. Over the plateau, there is not. Only a few dozen high-altitude airports exist, spread across a huge area, and you cannot simply build more: at that height the air is thin, so planes land faster and need longer runways, and only certain aircraft are allowed in.</p>
+
+    <h2>Thin air makes everything harder</h2>
+    <p>An engine works by burning fuel with air. Less air means less push. On the plateau, thrust can drop by 30 to 40 per cent before anything has even broken. Lose one engine and the remaining one has to carry a full aircraft with a fraction of its normal strength.</p>
+    <p>Wings have the same problem. Lift depends on air density, so in thin air the aircraft must fly faster to stay up. Every number in the handbook gets less comfortable.</p>
+
+    <h2>And the air moves</h2>
+    <p>Mountains make wind messy. Air gets pushed up, squeezed through gaps, and thrown around, and the result is turbulence. The worst kind is clear-air turbulence: no cloud, nothing to see, and very little for radar to catch. Pilots learn about it mostly from the aircraft in front of them — and over a plateau with few flights, there is not much traffic to learn from.</p>
+
+    <h2>The old road</h2>
+    <p>People did cross this region, and not long ago. During the Second World War, transport aircraft flew the Hump route between India and China, over ground 4,500 to 5,500 metres high. Many never arrived. In the valleys below, pilots could sometimes see the wreckage of earlier flights shining in the sun — and used it, on a clear day, to check where they were.</p>
+    <p>That is the history behind the modern curve on the map. It is not superstition. It is memory, turned into a flight plan.</p>
+
+    <h2>Why boring is good</h2>
+    <p>Airlines are not in the adventure business. They are in the business of getting everyone to the gate. When you add up the plateau — no place to descend to, few places to divert to, less thrust, less lift, harder-to-predict air — each item is manageable. Together they mean that on the day something breaks, the crew has very few cards left to play.</p>
+    <p>So the aircraft takes the long way around, burns a bit more fuel, and lands. That curve is not a limitation. It is the shape of a decision.</p>
+
+    <blockquote>A route can be possible and still be a bad idea. The difference between the two is called a margin.</blockquote>
+
+    <div class="wordlist">
+      <h2>Five words to take away</h2>
+      <p><b>descend</b> (v.) — the plane began to descend through the cloud.</p>
+      <p><b>terrain</b> (n.) — the terrain below was rock and ice.</p>
+      <p><b>sparse</b> (adj.) — airports are sparse in that region.</p>
+      <p><b>turbulence</b> (n.) — we hit turbulence just after take-off.</p>
+      <p><b>margin</b> (n.) — good pilots keep a margin of fuel and time.</p>
+    </div>
+  </article>
+</section>
+
+<!-- == PART: SPEAKING == -->
+<section class="panel" id="speaking" role="tabpanel">
+  <div class="panel-head">
+    <h2>Speaking: say it out loud, even badly</h2>
+    <p>Ten short questions at beginner level, all about travel and flying. Answer in your own words first, then compare with the suggested answer.</p>
+  </div>
+
+  <div class="speak-grid">
+    <div class="qa">
+      <span class="set">SET A · WARM UP</span>
+      <p class="q">Do you like flying?</p>
+      <p class="hint">One sentence for the answer, one for the reason.</p>
+      <p class="ans">Yes, I do. I like the view from the window, but I don't like the noise.</p>
+      <p class="keys">Useful: <i>the view from the window</i> · <i>I don't like…</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">SET A · WARM UP</span>
+      <p class="q">How often do you travel by plane?</p>
+      <p class="hint">Frequency + one short comment.</p>
+      <p class="ans">Maybe twice a year. Usually for work, sometimes to see my family.</p>
+      <p class="keys">Useful: <i>twice a year</i> · <i>usually… sometimes…</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">SET A · WARM UP</span>
+      <p class="q">Have you ever flown to a high place?</p>
+      <p class="hint">Present perfect + a detail.</p>
+      <p class="ans">Yes, I've flown to Kunming once. It wasn't very high, but the air felt different.</p>
+      <p class="keys">Useful: <i>I've flown to…</i> · <i>it felt different</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">SET B · TALK ABOUT THE IDEA</span>
+      <p class="q">Why do you think planes avoid some areas?</p>
+      <p class="hint">"I think… because…" is enough.</p>
+      <p class="ans">I think it is about safety. If something goes wrong, they need a place to land quickly.</p>
+      <p class="keys">Useful: <i>it is about safety</i> · <i>a place to land</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">SET B · TALK ABOUT THE IDEA</span>
+      <p class="q">Would you feel nervous flying over mountains?</p>
+      <p class="hint">Be honest. Nervous / fine / not sure are all good answers.</p>
+      <p class="ans">A little. I know it is safe, but when I look out and see only mountains, I feel small.</p>
+      <p class="keys">Useful: <i>a little</i> · <i>I feel small</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">SET B · TALK ABOUT THE IDEA</span>
+      <p class="q">Do you prefer a short flight or a comfortable one?</p>
+      <p class="hint">Compare two things with "rather than" or "prefer".</p>
+      <p class="ans">I prefer comfortable, even if it takes longer. A short flight with no space is worse than a long one with a seat.</p>
+      <p class="keys">Useful: <i>even if…</i> · <i>worse than…</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">SET C · DAILY CHAT</span>
+      <p class="q">What do you usually do at the airport?</p>
+      <p class="hint">Two actions, in order.</p>
+      <p class="ans">First I check my bag, then I buy a coffee and sit near the gate. I'm always too early.</p>
+      <p class="keys">Useful: <i>first… then…</i> · <i>too early</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">SET C · DAILY CHAT</span>
+      <p class="q">Do you take a window seat or an aisle seat?</p>
+      <p class="hint">Answer, then give the reason.</p>
+      <p class="ans">Window, if I can get it. I like to look outside, and I don't need to walk around much.</p>
+      <p class="keys">Useful: <i>if I can get it</i> · <i>walk around</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">SET C · DAILY CHAT</span>
+      <p class="q">What was your last trip?</p>
+      <p class="hint">Past simple: place + who + one memory.</p>
+      <p class="ans">I went to Xi'an in spring with two friends. We ate too much and walked too far.</p>
+      <p class="keys">Useful: <i>I went to…</i> · <i>too much / too far</i></p>
+    </div>
+
+    <div class="qa">
+      <span class="set">SET C · DAILY CHAT</span>
+      <p class="q">Where would you like to fly next?</p>
+      <p class="hint">Use "I'd like to…" or "I'm hoping to…".</p>
+      <p class="ans">I'd like to fly to Lhasa next year. I want to see the mountains from the air.</p>
+      <p class="keys">Useful: <i>I'd like to…</i> · <i>from the air</i></p>
+    </div>
+  </div>
+
+  <div class="dialogue">
+    <h3>Mini dialogue · practise out loud, two voices</h3>
+    <div class="line"><b>A</b><div>Excuse me, is this the gate for Lhasa?<span class="cn">请问，飞往拉萨是在这个登机口吗？</span></div></div>
+    <div class="line"><b>B</b><div>Yes, but it's delayed about forty minutes.<span class="cn">是这里，不过延误了大概四十分钟。</span></div></div>
+    <div class="line"><b>A</b><div>Do you know why? Is it the weather?<span class="cn">知道原因吗？是天气吗？</span></div></div>
+    <div class="line"><b>B</b><div>Wind, I think. It's always complicated over the plateau.<span class="cn">我想是风。高原上空总是比较麻烦。</span></div></div>
+    <div class="line"><b>A</b><div>I see. I'd rather wait than fly through that.<span class="cn">明白。我宁愿等，也不想穿过那种天气。</span></div></div>
+    <div class="line"><b>B</b><div>Same here. There's a coffee shop behind you.<span class="cn">我也一样。你身后有家咖啡店。</span></div></div>
+  </div>
+
+  <div class="phrasebank">
+    <h3>Ten phrases you can use today</h3>
+    <div class="phr-grid">
+      <div class="phr-item"><b>Is this the gate for…?</b><span>这是飞往……的登机口吗？</span></div>
+      <div class="phr-item"><b>It's delayed by…</b><span>延误了……</span></div>
+      <div class="phr-item"><b>Do you know why?</b><span>你知道原因吗？</span></div>
+      <div class="phr-item"><b>It's always complicated over…</b><span>……上空总是比较麻烦。</span></div>
+      <div class="phr-item"><b>I'd rather wait than…</b><span>我宁愿等，也不想……</span></div>
+      <div class="phr-item"><b>Same here.</b><span>我也一样。</span></div>
+      <div class="phr-item"><b>How long is the flight?</b><span>飞多久？</span></div>
+      <div class="phr-item"><b>Do we need to change planes?</b><span>我们要转机吗？</span></div>
+      <div class="phr-item"><b>I'm just checking in.</b><span>我只是来办理登机。</span></div>
+      <div class="phr-item"><b>Have a good flight.</b><span>一路顺风。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- == PART: REVIEW == -->
+<section class="panel" id="review" role="tabpanel">
+  <div class="panel-head">
+    <h2>My review: everything you marked</h2>
+    <p>Each item you ticked in the reading is collected here with a full explanation, so this page doubles as your revision sheet. Marks are saved in this browser — close the page and they will still be there.</p>
+  </div>
+
+  <div class="review">
+    <div class="review-top">
+      <h2 id="rev-title">Nothing marked yet</h2>
+      <div class="cnt" id="rev-count">0 WORDS · 0 SENTENCES</div>
+    </div>
+    <div class="empty" id="rev-empty">Go back to the reading, tick the box in front of any word or sentence you are not confident about, and a detailed note will appear here automatically. You can untick at any time.</div>
+    <div class="rgroup" id="rev-words" hidden>
+      <h3>WORDS <em>— meaning, usage, example</em></h3>
+      <div id="rev-words-list"></div>
+    </div>
+    <div class="rgroup" id="rev-sent" hidden>
+      <h3>LONG SENTENCES <em>— structure and translation</em></h3>
+      <div id="rev-sent-list"></div>
+    </div>
+    <div class="checkrow" style="margin-top:22px">
+      <button class="btn ghost" id="clearall">Clear all marks</button>
+      <button class="btn ghost" id="backread">Back to reading</button>
+    </div>
+  </div>
+
+  <div class="block" style="margin-top:24px">
+    <div class="block-head"><h2>Suggested study loop</h2><span>20 MINUTES, ONCE A DAY</span></div>
+    <div class="review" style="padding:20px 24px">
+      <p style="font-size:15.5px;line-height:1.75;margin:0 0 10px;color:var(--ink-soft)">Read the passage once without stopping (5 min). Read it again and tick what you do not know (5 min). Open <b>My review</b> and read the notes out loud (5 min). Then answer the five questions without looking back (5 min). Tomorrow, start from <b>My review</b> and untick only the items you have really learned.</p>
+      <p style="font-size:14.5px;color:var(--ink-faint);margin:0;font-style:italic">One rule that matters: a word counts as learned only when you can use it in your own sentence.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="pop" id="pop" hidden role="dialog" aria-live="polite">
+  <button class="pop-x" id="popx" aria-label="close">×</button>
+  <div class="pop-h"><b id="popw"></b><span class="pos" id="poppos"></span></div>
+  <div class="pop-zh" id="popzh"></div>
+  <div class="pop-tip" id="poptip"></div>
+  <div class="pop-ex" id="popex"></div>
+</div>
+
+<script id="gloss-data" type="application/json">
+{
+"arc":{"w":"arc","pos":"n.","c":"n","kind":"word","zh":"弧线；弧形","tip":"几何上是“圆弧”，日常可指任何弯曲的轨迹。swing out in a wide arc = 划出一道很大的弧线。注意与 arch（拱）不同。","ex":"The aircraft flew in a wide arc around the plateau. 飞机绕着高原飞了一道大弧线。"},
+"altitude":{"w":"altitude","pos":"n.","c":"n","kind":"word","zh":"海拔；高度","tip":"指相对于海平面的高度，航空和地理的常用词。at an altitude of 10,000 m；high-altitude 高海拔的。极易与 attitude（态度）混淆，注意拼写差别在 -i- / -t-。","ex":"Cruising altitude over the plateau is the same; the ground below is not. 高原上空的巡航高度一样，不一样的是脚下的地面。"},
+"expanse":{"w":"expanse","pos":"n.","c":"n","kind":"word","zh":"广阔的区域；一片","tip":"强调“大片、连续、空旷”，常用于土地、水面、天空：a vast expanse of land。比 area 更有画面感。","ex":"From the window you see a white expanse of cloud. 从舷窗看出去是一大片白色的云。"},
+"plateau":{"w":"plateau","pos":"n.","c":"n","kind":"word","zh":"高原；平台期","tip":"地理义“高原”；引申义指增长停止后的“平台期”（reach a plateau）。文中指青藏高原——注意它不是一座山，而是一整块高地。","ex":"A plateau is high land that is also flat. 高原是又高又平的土地。"},
+"routinely":{"w":"routinely","pos":"adv.","c":"adv","kind":"word","zh":"例行地；通常地","tip":"来自 routine（例行公事）。routinely fly at… = 经常／照常飞在……，暗示“这是常规操作，不是特例”。","ex":"Airliners routinely fly higher than Everest. 客机经常飞得比珠峰更高。"},
+"cruise":{"w":"cruise","pos":"v.","c":"v","kind":"word","zh":"巡航；以经济速度飞行","tip":"航空里指进入稳定高度后的巡航飞行：cruise at 10,000 m；cruising altitude 巡航高度。日常也可指“乘船游览”。","ex":"The aircraft cruises for six hours before descent. 飞机巡航六小时后才开始下降。"},
+"pressure":{"w":"pressure","pos":"n.","c":"n","kind":"word","zh":"压力；（此处）气压","tip":"cabin pressure 客舱压力，靠空调系统维持；lose pressure = 失压。抽象义“压力”也很常用：under pressure。","ex":"When the cabin loses pressure, masks drop automatically. 客舱失压时，氧气面罩会自动落下。"},
+"descend":{"w":"descend","pos":"v.","c":"v","kind":"word","zh":"下降；下降至","tip":"descend to / into sth。名词 descent（下降、血统）。反义 climb / ascend。注意与 decent（体面的）拼写不同。","ex":"The crew must descend to 3,000 metres within minutes. 机组必须在几分钟内下降到 3000 米。"},
+"terrain":{"w":"terrain","pos":"n.","c":"n","kind":"word","zh":"地形；地势","tip":"指地面的形状与性质：broken terrain 起伏地形、mountainous terrain 山地。与 landscape 相近，但 terrain 更强调“通行／作战的物理条件”。","ex":"The terrain below was rock, ice and no runway. 下方地形是岩石、冰雪，没有跑道。"},
+"specification":{"w":"specification","pos":"n.","c":"n","kind":"word","zh":"规格；设计标准","tip":"build sth to a specification = 按某个标准制造。口语缩写 spec。文中“不是按那种规格造的”意味着没有为高原专门加固。","ex":"That aircraft was not built to the same specification. 那架飞机不是按同一标准造的。"},
+"diversion":{"w":"diversion","pos":"n.","c":"n","kind":"word","zh":"备降；改航","tip":"航空义：因故改飞到另一个机场（diversion airport 备降机场），动词 divert。日常义是“转移注意力的事、消遣”。","ex":"The flight made a diversion to Xi'an because of weather. 因天气原因，该航班备降西安。"},
+"sparse":{"w":"sparse","pos":"adj.","c":"adj","kind":"word","zh":"稀少的；稀疏的","tip":"强调“分布稀疏、间隔大”：sparse population 人口稀少、sparse vegetation 植被稀疏。副词 sparsely。","ex":"Airports are sparse in the middle of the plateau. 高原腹地的机场非常稀少。"},
+"run":{"w":"run","pos":"n.","c":"n","kind":"word","zh":"（此处）滑跑距离；跑道长度","tip":"landing run 着陆滑跑距离，与 runway（跑道本身）不是同一个词。这个词多义，遇到时要看搭配判断。","ex":"Thin air makes the landing run longer. 空气稀薄会让着陆滑跑距离变长。"},
+"thrust":{"w":"thrust","pos":"n.","c":"n","kind":"word","zh":"推力","tip":"发动机向前的推力：engine thrust。动词 thrust 是“猛推、插入”，名词也可指“要点、主旨”。","ex":"Thrust falls as the air gets thinner. 空气越稀薄，推力越小。"},
+"reserve":{"w":"reserve","pos":"n.","c":"n","kind":"word","zh":"余量；储备","tip":"fuel reserve 燃油储备、performance reserve 性能余量。动词 reserve 是“预订、保留”。文中指“出事后还剩多少可用能力”。","ex":"With one engine out, the reserve almost disappears. 一台发动机失效后，余量几乎消失。"},
+"density":{"w":"density","pos":"n.","c":"n","kind":"word","zh":"密度","tip":"air density 空气密度。形容词 dense（稠密的）。升力与密度直接相关，这是“高原起飞难”的物理原因。","ex":"Lift depends on air density, and density falls with height. 升力取决于空气密度，而密度随高度下降。"},
+"turbulence":{"w":"turbulence","pos":"n.","c":"n","kind":"word","zh":"湍流；颠簸","tip":"不可数名词：severe turbulence 严重颠簸。clear-air turbulence（CAT）晴空湍流，无云、雷达难以探测，是高原航路的隐蔽风险。","ex":"We had twenty minutes of turbulence over the mountains. 翻山时我们颠了二十分钟。"},
+"jetstream":{"w":"jet stream","pos":"phr.","c":"phr","kind":"word","zh":"高空急流","tip":"对流层上部的一股强而窄的高速气流，常伴强烈风切变，是晴空湍流的高发区。jet 本义“喷射”。","ex":"Clear-air turbulence is common near the jet stream. 高空急流附近常有晴空湍流。"},
+"forecast":{"w":"Forecasting","pos":"v.","c":"v","kind":"word","zh":"预报；预测","tip":"过去式与过去分词可写 forecast（不变）或 forecasted。名词 weather forecast 天气预报；动词 forecast turbulence 预报颠簸。","ex":"Forecasting clear-air turbulence is still difficult. 晴空湍流的预报仍然很困难。"},
+"hump":{"w":"Hump","pos":"n.","c":"n","kind":"word","zh":"“驼峰”（航线专名）","tip":"hump 本义是“隆起、驼峰”。the Hump route 指二战时期中印之间的驼峰航线，因飞越形似驼峰的山脉得名。","ex":"The Hump route crossed ground higher than most aircraft could manage. 驼峰航线飞越的地面高度超过当时多数飞机的极限。"},
+"wreckage":{"w":"wreckage","pos":"n.","c":"n","kind":"word","zh":"残骸","tip":"不可数名词：a piece of wreckage。指毁坏后剩下的部分（飞机、船只、建筑）。","ex":"Wreckage from earlier flights lay in the valleys. 早先航班的残骸散落在山谷里。"},
+"redundancy":{"w":"redundancy","pos":"n.","c":"n","kind":"word","zh":"冗余；备份","tip":"工程上的“备份”是褒义的冗余：多一套系统，坏了一套还有一套。形容词 redundant 在英式英语里也指“被裁员的”。","ex":"A second engine and a second airport are forms of redundancy. 第二台发动机、第二个机场都是冗余备份。"},
+"certify":{"w":"certified","pos":"v.","c":"v","kind":"word","zh":"认证；颁发合格证","tip":"be certified for sth = 取得做某事的认证。名词 certification 认证；certificate 证书。航空器的“型号合格证”就是 certification。","ex":"Only certain aircraft are certified for that airport. 只有特定机型获得了该机场的运行认证。"},
+"margin":{"w":"margin","pos":"n.","c":"n","kind":"word","zh":"余量；余地","tip":"a margin of safety 安全余量；by a narrow margin 以微弱差距。核心含义是“还剩下多少可以犯错的空间”。","ex":"A wider margin of fuel means fewer decisions under pressure. 燃油余量更大，意味着紧急时刻要做的艰难决定更少。"},
+"s1":{"w":"Long sentence 1","pos":"长难句","c":"phr","kind":"sent","zh":"绕飞并不能证明高原无法飞越；它证明的是：一旦飞越出了差错，代价高于航空公司愿意支付的水平。","tip":"两个分号并列的分句结构对称：is not evidence that… / is evidence that…。第一个 that 从句说明 evidence 的内容（不能飞越），第二个 that 从句里含 higher than 比较结构。阅读时重点看分号后的第二句。","ex":"考点：not…but… 的变体 + 同位语从句 + 比较结构。先否定误解，再给出真正的论断。"},
+"s2":{"w":"Long sentence 2","pos":"长难句","c":"phr","kind":"sent","zh":"在巡航高度，客舱一旦突然失压，机组大约只剩十五到二十分钟的氧气——在平原上空足够下降到 3000 米，而在地面本身就有 4500 米高的高原地形上空，则远远不够。","tip":"主干是 a loss leaves the crew fifteen to twenty minutes of oxygen（leave sb sth 双宾语）。破折号后两个形容词短语并列作补语：long enough to… / nowhere near enough over…，最后的 that 从句修饰 terrain。","ex":"考点：leave sb sth；nowhere near enough 表示“远远不够”；over flat ground 与 over terrain 的对照就是全句论点。"},
+"s3":{"w":"Long sentence 3","pos":"长难句","c":"phr","kind":"sent","zh":"由于在如此稀薄的空气中推力会下降多达 30% 至 40%，一次单发失效留给机组的余量，远少于同样的失效发生在平原上空时。","tip":"Because 引导原因状语从句，其中 that thin 是定语从句修饰 air。主句 a single engine failure leaves a crew with far less reserve，than 引导比较从句，与 over a plain 对照。","ex":"考点：by as much as 表幅度之大；比较从句中 would leave 用虚拟语气表示假设情形。"},
+"s4":{"w":"Long sentence 4","pos":"长难句","c":"phr","kind":"sent","zh":"战时驼峰航线留下的不是一段传说，而是下方山谷里散落的残骸——那些铝片在天气晴朗时，曾被飞行员当作辨别方向的参照。","tip":"What the Hump route left behind 是主语从句；was not A but B 构成对比；破折号后的 aluminium 与 wreckage 同位，that… 是定语从句修饰 aluminium，其中 in clear weather 是插入状语。","ex":"考点：主语从句；used to find their way 中 used to 是“过去常常”，不是“习惯于”。"}
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var D = JSON.parse(document.getElementById('gloss-data').textContent);
+  var KEY = 'zhihu-tibet-review-v1';
+  var state = new Set();
+  try{ (JSON.parse(localStorage.getItem(KEY)) || []).forEach(function(k){ if(D[k]) state.add(k); }); }catch(e){}
+
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(Array.from(state))); }catch(e){} }
+
+  var units = Array.prototype.slice.call(document.querySelectorAll('.w[data-k], .ls[data-k]'));
+  units.forEach(function(el){
+    var k = el.dataset.k;
+    if(!D[k]) return;
+    var isSent = el.classList.contains('ls');
+    var wrap = document.createElement('span');
+    wrap.className = isSent ? 'su' : 'u';
+    wrap.dataset.k = k;
+    if(state.has(k)) wrap.classList.add('marked');
+    var ck = document.createElement('input');
+    ck.type = 'checkbox';
+    ck.className = 'ck';
+    ck.dataset.k = k;
+    ck.checked = state.has(k);
+    ck.setAttribute('aria-label', 'mark ' + (D[k].w || k));
+    el.parentNode.insertBefore(wrap, el);
+    wrap.appendChild(ck);
+    wrap.appendChild(el);
+    if(isSent){
+      var tag = document.createElement('span');
+      tag.className = 'ltag';
+      tag.textContent = 'L' + k.replace('s','');
+      wrap.appendChild(tag);
+    }
+  });
+
+  var total = document.querySelectorAll('.ck').length;
+  var progbar = document.getElementById('progbar');
+  var progtxt = document.getElementById('progtxt');
+  function paintProgress(){
+    var n = state.size, pct = total ? Math.round(n / total * 100) : 0;
+    progbar.style.width = pct + '%';
+    progtxt.textContent = n + ' of ' + total + ' marked';
+  }
+
+  var pop = document.getElementById('pop');
+  var popw = document.getElementById('popw');
+  var poppos = document.getElementById('poppos');
+  var popzh = document.getElementById('popzh');
+  var poptip = document.getElementById('poptip');
+  var popex = document.getElementById('popex');
+
+  function hidePop(){ pop.hidden = true; }
+
+  function showPop(el){
+    var k = el.dataset.k, d = D[k];
+    if(!d) return;
+    popw.textContent = d.w || k;
+    poppos.textContent = d.pos;
+    popzh.textContent = d.zh;
+    poptip.textContent = d.tip;
+    popex.textContent = d.ex;
+    pop.hidden = false;
+    var r = el.getBoundingClientRect();
+    var pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var left = r.left, top = r.bottom + 9;
+    if(left + pw > window.innerWidth - 12) left = Math.max(12, window.innerWidth - pw - 12);
+    if(top + ph > window.innerHeight - 12) top = Math.max(12, r.top - ph - 9);
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+
+  document.addEventListener('click', function(e){
+    var word = e.target.closest('.w[data-k], .ls[data-k]');
+    if(word && !e.target.classList.contains('ck')){ e.preventDefault(); showPop(word); return; }
+    if(!e.target.closest('#pop')) hidePop();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.matches('.w[data-k], .ls[data-k]')){
+      e.preventDefault(); showPop(document.activeElement);
+    }
+    if(e.key === 'Escape') hidePop();
+  });
+
+  document.getElementById('popx').addEventListener('click', hidePop);
+  window.addEventListener('scroll', hidePop, {passive:true});
+  window.addEventListener('resize', hidePop);
+
+  document.addEventListener('change', function(e){
+    var ck = e.target;
+    if(!ck.classList || !ck.classList.contains('ck')) return;
+    var k = ck.dataset.k;
+    var wrap = ck.closest('.u, .su');
+    if(ck.checked){ state.add(k); if(wrap) wrap.classList.add('marked'); }
+    else { state.delete(k); if(wrap) wrap.classList.remove('marked'); }
+    save(); renderReview(); paintProgress();
+  });
+
+  var revTitle = document.getElementById('rev-title');
+  var revCount = document.getElementById('rev-count');
+  var revEmpty = document.getElementById('rev-empty');
+  var revWords = document.getElementById('rev-words');
+  var revSent = document.getElementById('rev-sent');
+  var revWordsList = document.getElementById('rev-words-list');
+  var revSentList = document.getElementById('rev-sent-list');
+
+  function makeItem(d){
+    var item = document.createElement('div');
+    item.className = 'ritem';
+    var head = document.createElement('div');
+    head.className = 'head';
+    var b = document.createElement('b');
+    b.textContent = d.w;
+    var pos = document.createElement('span');
+    pos.className = 'pos';
+    pos.textContent = d.pos;
+    head.appendChild(b); head.appendChild(pos);
+    var body = document.createElement('div');
+    body.className = 'body';
+    var zh = document.createElement('span');
+    zh.className = 'zh';
+    zh.textContent = d.zh;
+    var tip = document.createElement('span');
+    tip.textContent = d.tip;
+    var ex = document.createElement('span');
+    ex.className = 'ex';
+    ex.textContent = d.ex;
+    body.appendChild(zh); body.appendChild(tip); body.appendChild(ex);
+    item.appendChild(head); item.appendChild(body);
+    return item;
+  }
+
+  function renderReview(){
+    var keys = Array.from(state).filter(function(k){ return D[k]; });
+    var words = keys.filter(function(k){ return D[k].kind === 'word'; });
+    var sents = keys.filter(function(k){ return D[k].kind === 'sent'; });
+    revTitle.textContent = keys.length ? 'Your revision sheet' : 'Nothing marked yet';
+    revCount.textContent = words.length + (words.length === 1 ? ' WORD · ' : ' WORDS · ') + sents.length + (sents.length === 1 ? ' SENTENCE' : ' SENTENCES');
+    revEmpty.hidden = keys.length > 0;
+    revWords.hidden = words.length === 0;
+    revSent.hidden = sents.length === 0;
+    revWordsList.innerHTML = '';
+    revSentList.innerHTML = '';
+    words.forEach(function(k){ revWordsList.appendChild(makeItem(D[k])); });
+    sents.forEach(function(k){ revSentList.appendChild(makeItem(D[k])); });
+  }
+
+  var tabs = document.querySelectorAll('.tabbtn');
+  var panels = { reading: document.getElementById('reading'), blog: document.getElementById('blog'), speaking: document.getElementById('speaking'), review: document.getElementById('review') };
+  function openTab(name, silent){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.t === name)); });
+    Object.keys(panels).forEach(function(p){ panels[p].setAttribute('data-open', String(p === name)); });
+    if(!silent) window.scrollTo({top: 0, behavior: 'smooth'});
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ openTab(t.dataset.t); }); });
+
+  document.getElementById('jumpreview').addEventListener('click', function(){ openTab('review'); });
+  document.getElementById('backread').addEventListener('click', function(){ openTab('reading'); });
+  document.getElementById('clearall').addEventListener('click', function(){
+    state.clear();
+    document.querySelectorAll('.ck').forEach(function(c){ c.checked = false; });
+    document.querySelectorAll('.u.marked, .su.marked').forEach(function(w){ w.classList.remove('marked'); });
+    save(); renderReview(); paintProgress();
+  });
+
+  var checkBtn = document.getElementById('checkans');
+  var resetBtn = document.getElementById('resetans');
+  var scoretxt = document.getElementById('scoretxt');
+
+  checkBtn.addEventListener('click', function(){
+    var right = 0;
+    document.querySelectorAll('.q').forEach(function(q){
+      var ans = q.dataset.ans;
+      var chosen = q.querySelector('input:checked');
+      q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('correct', 'wrong'); });
+      var fb = q.querySelector('.fb');
+      if(!chosen){ fb.classList.remove('show'); return; }
+      var correctOpt = q.querySelector('input[value="' + ans + '"]').closest('.opt');
+      correctOpt.classList.add('correct');
+      if(chosen.value !== ans){ chosen.closest('.opt').classList.add('wrong'); }
+      else { right++; }
+      fb.classList.add('show');
+    });
+    scoretxt.textContent = 'Score: ' + right + ' / 5';
+  });
+
+  resetBtn.addEventListener('click', function(){
+    document.querySelectorAll('.q input[type="radio"]').forEach(function(r){ r.checked = false; });
+    document.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('correct', 'wrong'); });
+    document.querySelectorAll('.fb').forEach(function(f){ f.classList.remove('show'); });
+    scoretxt.textContent = '';
+  });
+
+  renderReview();
+  paintProgress();
+  var h = location.hash.replace('#', '');
+  if(panels[h]) openTab(h, true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Index · 学习工作台</title>
+
+<!-- PWA -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2f6f73" id="themeColorMeta">
+<meta name="color-scheme" content="light dark">
+<meta name="application-name" content="学习工作台">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="学习工作台">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+
+<link rel="stylesheet" href="./assets/css/app.css">
+<link rel="stylesheet" href="./assets/css/theme-example.css">
+<link rel="stylesheet" href="./assets/css/custom.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ============ 左侧栏：目录 / 待办 / 笔记 ============ -->
+  <aside class="side side-left" id="sideLeft">
+    <div class="side-header">
+      <div class="side-title"><span class="dot"></span><span>学习面板</span></div>
+      <div class="side-tools">
+        <label class="switch-line header-switch" title="全部展开 / 全部折叠">
+          <input type="checkbox" id="foldAll" checked>
+          <i class="switch-ui"></i>
+        </label>
+        <button class="icon-btn tiny" id="pomoToggle" title="显示 / 隐藏悬浮计时器">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <circle cx="8" cy="8.6" r="5.4"></circle>
+            <path d="M8 5.6v3.2l2.1 1.3"></path>
+            <path d="M6 1.6h4"></path>
+          </svg>
+        </button>
+        <span class="date-chip" id="dateChip">--</span>
+        <button class="icon-btn" id="leftCollapse" title="收起左侧栏（Ctrl+B）">«</button>
+      </div>
+    </div>
+
+    <!-- 目录 -->
+    <section class="pane pane-toc" id="paneToc">
+      <div class="pane-head">
+        <button class="pane-toggle" data-pane="toc" title="折叠 / 展开目录">
+          <span class="chev">▾</span><span class="pane-name">目录</span>
+          <span class="pane-badge" id="tocCount">0</span>
+        </button>
+        <div class="pane-tools">
+          <label class="mini-field" title="目录最多显示到第几级">
+            <span>层级</span>
+            <input type="number" id="tocDepth" min="1" max="6" step="1" value="3">
+          </label>
+          <button class="icon-btn tiny" id="tocRefresh" title="重新读取目录">⟳</button>
+        </div>
+      </div>
+      <div class="pane-body" id="tocBody">
+        <div class="pane-empty" id="tocEmpty">当前页面没有可读取的标题目录</div>
+        <ol class="toc-list" id="tocList"></ol>
+      </div>
+    </section>
+
+    <!-- 待办 -->
+    <section class="pane pane-todo" id="paneTodo">
+      <div class="pane-head">
+        <button class="pane-toggle" data-pane="todo" title="折叠 / 展开待办">
+          <span class="chev">▾</span><span class="pane-name">待办</span>
+          <span class="pane-badge" id="todoCount">0</span>
+        </button>
+        <div class="pane-tools">
+          <button class="icon-btn tiny" id="todoClearDone" title="清除已完成项">清理</button>
+        </div>
+      </div>
+      <div class="pane-body">
+        <ul class="todo-list" id="todoList"></ul>
+        <div class="todo-input-row">
+          <input type="text" id="todoInput" placeholder="添加待办，回车新增下一条…" autocomplete="off">
+          <select id="todoTarget" title="添加到常驻 Todo.md 或今日待办">
+            <option value="daily">今日</option>
+            <option value="persist">常驻</option>
+          </select>
+          <button class="icon-btn tiny" id="todoAdd" title="添加">＋</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 笔记 -->
+    <section class="pane pane-notes" id="paneNotes">
+      <div class="pane-head">
+        <button class="pane-toggle" data-pane="notes" title="折叠 / 展开笔记">
+          <span class="chev">▾</span><span class="pane-name">笔记</span>
+          <span class="pane-badge" id="notesState">已同步</span>
+        </button>
+        <div class="pane-tools">
+          <button class="seg-btn active" data-notes-mode="wysiwyg">实时渲染</button>
+          <button class="seg-btn" data-notes-mode="source">源码</button>
+        </div>
+      </div>
+      <div class="pane-body notes-body" id="notesBody" data-mode="wysiwyg">
+        <div class="notes-wys md-body" id="notesWys"></div>
+        <textarea id="notesEditor" class="notes-editor hidden" spellcheck="false" placeholder="Markdown 源码……"></textarea>
+      </div>
+    </section>
+  </aside>
+
+  <div class="resizer resizer-left" id="resizerLeft" title="拖动调整左侧栏宽度"></div>
+
+  <!-- ============ 中间主页面 ============ -->
+  <main class="center" id="center">
+    <div class="center-topbar">
+      <div class="center-title-wrap">
+        <span class="page-title" id="pageTitle">今日页面</span>
+        <span class="page-path" id="pagePath"></span>
+      </div>
+      <div class="center-actions">
+        <span class="save-flag" id="saveFlag" title="文件写入状态">就绪</span>
+        <button class="icon-btn" id="pageReload" title="重新加载当前页面">⟳</button>
+        <button class="icon-btn" id="openSettings" title="页面目录 / 全局设置">⚙</button>
+      </div>
+    </div>
+
+    <div class="center-body" id="centerBody">
+      <iframe id="pageFrame" title="主页面" class="page-frame"></iframe>
+
+      <!-- 无当日页面时显示 pages 目录 -->
+      <div class="listing hidden" id="pageListing">
+        <div class="listing-head">
+          <div>
+            <h2 id="listingTitle">pages 目录</h2>
+            <p class="muted" id="listingHint">未找到今日页面，下面是 pages 文件夹内容，双击打开你想看的页面。</p>
+          </div>
+          <div class="listing-tools">
+            <button class="btn ghost" id="listingRefresh">刷新</button>
+            <button class="btn" id="listingNewPage">新建今日页面</button>
+          </div>
+        </div>
+        <div class="listing-grid" id="listingGrid"></div>
+      </div>
+
+      <div class="center-hint hidden" id="centerHint"></div>
+    </div>
+  </main>
+
+  <div class="resizer resizer-right" id="resizerRight" title="拖动调整右侧栏宽度"></div>
+
+  <!-- 窄屏：中间页面 / AI 上下分屏的拖动条 -->
+  <div class="splitter splitter-ai-mobile" id="aiSplitMobile" title="拖动调整页面 / AI 的高度">
+    <span class="grip"></span>
+  </div>
+
+  <!-- ============ 右侧栏：AI ============ -->
+  <aside class="side side-right" id="sideRight">
+    <div class="ai-wrap">
+      <!-- 窄条对话定位 -->
+      <div class="ai-strip" id="aiStrip" title="对话定位条：悬停查看提问，点击跳转"></div>
+
+      <div class="ai-main">
+        <div class="side-header ai-header">
+          <div class="ai-title">
+            <button class="icon-btn" id="aiCollapse" title="收起 AI 栏">»</button>
+            <span>AI 助手</span>
+          </div>
+          <div class="side-tools">
+            <select id="modelSelect" class="model-select" title="切换模型"></select>
+            <button class="icon-btn only-mobile" id="aiMobileMode" title="分屏 / 全屏切换">⤢</button>
+            <button class="icon-btn" id="aiSettingsTop" title="AI 设置（供应商 / 模型 / 提示词 / 语音）">⚙</button>
+            <button class="icon-btn" id="newChatBtn" title="新建对话">＋</button>
+            <button class="icon-btn" id="historyBtn" title="对话历史">☰</button>
+          </div>
+        </div>
+
+        <div class="chat-log" id="chatLog">
+          <div class="chat-empty" id="chatEmpty">
+            <p class="chat-empty-title">今天的对话会保存在</p>
+            <p class="chat-empty-path" id="chatEmptyPath">./pages/当日日期/</p>
+            <p class="chat-empty-tip">输入 / 选择提示词，输入 @ 引用中间页面的标题或选中段落。</p>
+          </div>
+        </div>
+
+        <div class="chat-composer">
+          <div class="context-bar" id="contextBar"></div>
+          <div class="composer-box">
+            <textarea id="chatInput" rows="1" placeholder="问点什么…（Enter 发送 / Shift+Enter 换行，/ 提示词，@ 引用页面内容）"></textarea>
+            <div class="composer-tools">
+              <div class="composer-left">
+                <button class="icon-btn tiny" id="promptBtn" title="提示词">/</button>
+                <button class="icon-btn tiny" id="mentionBtn" title="引用页面内容">@</button>
+                <button class="icon-btn tiny" id="aiSettingsBtn" title="AI 设置">⚙</button>
+              </div>
+              <div class="composer-right">
+                <button class="btn ghost hidden" id="stopBtn">停止</button>
+                <button class="btn primary" id="sendBtn">发送</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 快捷选择浮层（提示词 / @引用） -->
+        <div class="quick-pop hidden" id="quickPop"></div>
+
+        <!-- 对话历史抽屉 -->
+        <div class="drawer hidden" id="historyDrawer">
+          <div class="drawer-head">
+            <span>对话历史</span>
+            <button class="icon-btn" id="historyClose">×</button>
+          </div>
+          <div class="drawer-body" id="historyList"></div>
+          <div class="drawer-foot">
+            <span class="muted" id="historyFoot">加载中…</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- 折叠状态下的浮动按钮 -->
+<button class="floating floating-left" id="leftToggle" title="展开目录 / 待办 / 笔记（Ctrl+B）">
+  <span class="f-ico">☰</span><span class="f-txt">目录</span>
+</button>
+<button class="floating floating-ai" id="aiToggle" title="展开 AI 栏（Ctrl+J）">
+  <span class="f-ico">✦</span><span class="f-txt">AI</span>
+</button>
+
+<!-- ============ 番茄钟 ============ -->
+<div class="pomodoro" id="pomodoro">
+  <div class="pomo-drag" id="pomoDrag" title="按住拖动，右键设置">
+    <div class="pomo-ring-wrap">
+      <svg class="pomo-ring" viewBox="0 0 100 100">
+        <circle class="pomo-ring-bg" cx="50" cy="50" r="44"></circle>
+        <circle class="pomo-ring-fg" id="pomoRing" cx="50" cy="50" r="44"></circle>
+      </svg>
+      <div class="pomo-center">
+        <div class="pomo-phase" id="pomoPhase">专注</div>
+        <div class="pomo-time" id="pomoTime">25:00</div>
+      </div>
+    </div>
+    <div class="pomo-info">
+      <div class="pomo-count" id="pomoCount">第 1 个番茄</div>
+      <div class="pomo-actions">
+        <button class="pomo-btn" id="pomoStart">开始</button>
+        <button class="pomo-btn ghost" id="pomoReset">重置</button>
+      </div>
+    </div>
+    <button class="pomo-hide" id="pomoHide" title="隐藏番茄钟">×</button>
+  </div>
+</div>
+<div class="ctx-menu hidden" id="pomoMenu"></div>
+
+<!-- ============ 通用弹层 ============ -->
+<div class="modal-mask hidden" id="modalMask">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">设置</h3>
+      <button class="icon-btn" id="modalClose">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="./assets/js/util.js"></script>
+<script src="./assets/js/md.js"></script>
+<script src="./assets/js/store.js"></script>
+<script src="./assets/js/config.js"></script>
+<script src="./assets/js/center.js"></script>
+<script src="./assets/js/outline.js"></script>
+<script src="./assets/js/daily.js"></script>
+<script src="./assets/js/ai.js"></script>
+<script src="./assets/js/pomodoro.js"></script>
+<script src="./assets/js/settings.js"></script>
+<script src="./assets/js/main.js"></script>
+</body>
+</html>
