@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5efe4">
+<title>English Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1815'/%3E%3Ctext x='32' y='44' font-size='30' font-family='Georgia' fill='%23f6eddf' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Fraunces:wght@400;500;600;700&family=Lora:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/studio.css?v=8">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="shell">
+    <div class="row">
+      <div class="brand">
+        <span class="kicker"><i class="dot"></i><span id="kicker">English Studio</span></span>
+        <h1 id="docTitle">Open a lesson</h1>
+        <p class="sub" id="docSub">Everything lives in one markdown file.</p>
+      </div>
+      <div class="actions">
+        <button class="icon-btn" id="btnOpen" title="Open .md">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2.5h6.5A1.5 1.5 0 0 1 20 8v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18V5.5Z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSave" title="Save to file">
+          <svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h8"/><path d="M8 14h8v6H8z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="segs" id="segs"></div>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+
+<main class="shell" id="stage"></main>
+
+<button class="fab" id="fabNotes">
+  <svg viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4"/></svg>
+  Notes
+</button>
+<button class="fab" id="fabAI">
+  <svg viewBox="0 0 24 24"><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="4"/></svg>
+  AI
+</button>
+
+<div class="pomo" id="pomo">
+  <button class="pmin" id="pomoMin" title="Collapse / expand">–</button>
+  <div class="mode" id="pomoMode">Focus</div>
+  <div class="clock" id="pomoClock">25:00</div>
+  <div class="round" id="pomoRound">Round 1 / 4</div>
+  <div class="row">
+    <button id="pomoToggle">Start</button>
+    <button id="pomoReset">Reset</button>
+  </div>
+</div>
+
+<aside class="drawer" id="notesPanel">
+  <div class="dhead">
+    <h3>Notes</h3>
+    <button class="btn sm ghost" id="notesClose">Close</button>
+  </div>
+  <div class="dbody" id="notesBody"></div>
+  <div class="dfoot">
+    <button class="btn primary block" id="notesAdd">New note</button>
+  </div>
+</aside>
+
+<aside class="drawer right" id="aiPanel">
+  <div class="dhead">
+    <h3>AI history</h3>
+    <button class="btn sm ghost" id="aiClose">Close</button>
+  </div>
+  <div class="dbody" id="aiBody"></div>
+</aside>
+
+<div class="aipop" id="aiPop">
+  <div class="ah"><b id="aiPopTitle">Answer</b><button class="btn sm ghost" id="aiPopClose">✕</button></div>
+  <div class="ab" id="aiPopBody"></div>
+  <div class="af">
+    <span class="tiny" id="aiPopMeta"></span>
+    <button class="btn sm ghost" id="aiPopCopy">Copy</button>
+  </div>
+</div>
+
+<div class="selmenu" id="selMenu"></div>
+
+<div class="modal" id="settings">
+  <div class="sheet">
+    <div class="shead">
+      <h3>Settings</h3>
+      <button class="btn sm ghost" id="setClose">Close</button>
+    </div>
+    <div class="sbody" id="setBody"></div>
+    <div class="sfoot">
+      <span class="tiny" id="setNote" style="flex:1"></span>
+      <button class="btn" id="setReset">Reset defaults</button>
+      <button class="btn primary" id="setSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="gate open" id="gate">
+  <div class="box">
+    <h2>Open a lesson</h2>
+    <p>The page holds no content. Everything — words, article, podcast, answers — lives in one markdown file, and every answer you give is written back into it.</p>
+    <div class="dropzone" id="dropzone">Drop a <b>.md</b> file here</div>
+    <button class="btn primary block" id="gatePick">Choose a markdown file</button>
+    <div class="rowline gateline">
+      <button class="btn sm ghost" id="gateHome">Open today’s lesson</button>
+      <button class="btn sm ghost" id="gateSettings">Settings</button>
+    </div>
+    <ul>
+      <li><b>Default home</b>: set a pattern like <code>pages/{date}.md</code> in Settings → Home, and today’s file opens on its own.</li>
+      <li>Browsers cannot read a folder unprompted, so a local page needs one click the first time; on GitHub Pages the same pattern just works.</li>
+      <li>Pick a <b>folder</b> once in Settings → Files, and later saves land there automatically.</li>
+      <li>You can change AI, voice, timer and the home path before any lesson is open — those settings stay in this browser and are written into the md once one is loaded.</li>
+    </ul>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept=".md,.markdown,text/markdown" hidden>
+<div class="toast" id="toast"></div>
+
+<script src="assets/studio.js?v=8"></script>
+</body>
+</html>

@@ -199,7 +199,7 @@ class Handler(SimpleHTTPRequestHandler):
 def main():
     global ROOT
     parser = argparse.ArgumentParser(description="学习工作台本地服务")
-    parser.add_argument("--port", type=int, default=6666)
+    parser.add_argument("--port", type=int, default=6789)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--open", action="store_true", help="启动后自动打开浏览器")
     parser.add_argument("--root", default=None, help="指定工作根目录，默认是 server.py 所在文件夹")

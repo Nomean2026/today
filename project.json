@@ -1,5 +1,7 @@
 {
+  "mode": "repo",
   "gh_user": "Nomean2026",
+  "generated_at": "2026-12-02T06:36:52+08:00",
   "repo": "https://github.com/Nomean2026/today",
   "tree": [
     {
@@ -211,6 +213,14 @@
       "type": "dir"
     },
     {
+      "path": "pages/2026-12-02-gpu-moat",
+      "type": "dir"
+    },
+    {
+      "path": "pages/assets",
+      "type": "dir"
+    },
+    {
       "path": "pages/2026-11-18.html",
       "type": "file"
     },
@@ -224,6 +234,14 @@
     },
     {
       "path": "pages/english.html",
+      "type": "file"
+    },
+    {
+      "path": "pages/index.html",
+      "type": "file"
+    },
+    {
+      "path": "pages/server.py",
       "type": "file"
     },
     {
@@ -293,8 +311,62 @@
     {
       "path": "pages/2026-12-01-invisible-fatigue/2026-12-01-invisible-fatigue.md",
       "type": "file"
+    },
+    {
+      "path": "pages/2026-12-02-gpu-moat/2026-12-02-gpu-moat.md",
+      "type": "file"
+    },
+    {
+      "path": "pages/assets/words",
+      "type": "dir"
+    },
+    {
+      "path": "pages/assets/studio.css",
+      "type": "file"
+    },
+    {
+      "path": "pages/assets/studio.js",
+      "type": "file"
+    },
+    {
+      "path": "pages/assets/words/brittle.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/assets/words/composure.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/assets/words/credibility.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/assets/words/diagnostic.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/assets/words/inflate.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/assets/words/lukewarm.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/assets/words/manoeuvre.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/assets/words/restraint.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/assets/words/sustain.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/assets/words/threshold.jpg",
+      "type": "file"
     }
-  ],
-  "generated_at": "2026-12-01T18:38:45+08:00",
-  "mode": "repo"
+  ]
 }
