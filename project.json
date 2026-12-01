@@ -19,11 +19,19 @@
       "type": "file"
     },
     {
+      "path": "english.html",
+      "type": "file"
+    },
+    {
       "path": "index.html",
       "type": "file"
     },
     {
       "path": "manifest.json",
+      "type": "file"
+    },
+    {
+      "path": "PROMPT.md",
       "type": "file"
     },
     {
@@ -36,6 +44,10 @@
     },
     {
       "path": "start.bat",
+      "type": "file"
+    },
+    {
+      "path": "TEMPLATE.md",
       "type": "file"
     },
     {
@@ -53,6 +65,18 @@
     {
       "path": "assets/js",
       "type": "dir"
+    },
+    {
+      "path": "assets/words",
+      "type": "dir"
+    },
+    {
+      "path": "assets/studio.css",
+      "type": "file"
+    },
+    {
+      "path": "assets/studio.js",
+      "type": "file"
     },
     {
       "path": "assets/css/app.css",
@@ -131,6 +155,46 @@
       "type": "file"
     },
     {
+      "path": "assets/words/brittle.jpg",
+      "type": "file"
+    },
+    {
+      "path": "assets/words/composure.jpg",
+      "type": "file"
+    },
+    {
+      "path": "assets/words/credibility.jpg",
+      "type": "file"
+    },
+    {
+      "path": "assets/words/diagnostic.jpg",
+      "type": "file"
+    },
+    {
+      "path": "assets/words/inflate.jpg",
+      "type": "file"
+    },
+    {
+      "path": "assets/words/lukewarm.jpg",
+      "type": "file"
+    },
+    {
+      "path": "assets/words/manoeuvre.jpg",
+      "type": "file"
+    },
+    {
+      "path": "assets/words/restraint.jpg",
+      "type": "file"
+    },
+    {
+      "path": "assets/words/sustain.jpg",
+      "type": "file"
+    },
+    {
+      "path": "assets/words/threshold.jpg",
+      "type": "file"
+    },
+    {
       "path": "pages/2026-11-17",
       "type": "dir"
     },
@@ -159,10 +223,66 @@
       "type": "file"
     },
     {
-      "path": "pages/2026-12-01/2026-12-01-你好哦.md",
+      "path": "pages/2026-12-01/assets",
+      "type": "dir"
+    },
+    {
+      "path": "pages/2026-12-01/2026-12-01-first-impression.md",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01/assets/words",
+      "type": "dir"
+    },
+    {
+      "path": "pages/2026-12-01/assets/studio.css",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01/assets/studio.js",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01/assets/words/brittle.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01/assets/words/composure.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01/assets/words/credibility.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01/assets/words/diagnostic.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01/assets/words/inflate.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01/assets/words/lukewarm.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01/assets/words/manoeuvre.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01/assets/words/restraint.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01/assets/words/sustain.jpg",
+      "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01/assets/words/threshold.jpg",
       "type": "file"
     }
   ],
   "gh_user": "Nomean2026",
-  "generated_at": "2026-12-01T18:07:39+08:00"
+  "generated_at": "2026-12-01T18:31:08+08:00"
 }
