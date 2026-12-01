@@ -1,5 +1,5 @@
 {
-  "mode": "repo",
+  "gh_user": "Nomean2026",
   "repo": "https://github.com/Nomean2026/today",
   "tree": [
     {
@@ -207,6 +207,10 @@
       "type": "dir"
     },
     {
+      "path": "pages/2026-12-01-invisible-fatigue",
+      "type": "dir"
+    },
+    {
       "path": "pages/2026-11-18.html",
       "type": "file"
     },
@@ -216,6 +220,10 @@
     },
     {
       "path": "pages/2026-12-01.md",
+      "type": "file"
+    },
+    {
+      "path": "pages/english.html",
       "type": "file"
     },
     {
@@ -281,8 +289,12 @@
     {
       "path": "pages/2026-12-01/assets/words/threshold.jpg",
       "type": "file"
+    },
+    {
+      "path": "pages/2026-12-01-invisible-fatigue/2026-12-01-invisible-fatigue.md",
+      "type": "file"
     }
   ],
-  "gh_user": "Nomean2026",
-  "generated_at": "2026-12-01T18:31:08+08:00"
+  "generated_at": "2026-12-01T18:38:45+08:00",
+  "mode": "repo"
 }
